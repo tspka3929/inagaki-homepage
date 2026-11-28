@@ -45,6 +45,18 @@ header.top h1{font-size:22px;margin-top:4px}
 .tit-ic{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;padding:10px;stroke-width:2}
 .shop.a .tit-ic{stroke:var(--red)}.shop.b .tit-ic{stroke:var(--brass)}
 .bgic{position:absolute;right:-3%;top:8%;width:min(68%,340px);height:auto;aspect-ratio:1;z-index:-1;opacity:.12;fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+
+/* 地図表示ボタン＆埋め込みエリア */
+.loc-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.map-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;font-family:inherit;font-size:13px;font-weight:500;color:var(--brass);background:transparent;border:1px solid var(--brass);border-radius:999px;cursor:pointer;transition:background .2s,color .2s;line-height:1.4}
+.map-btn:hover,.map-btn[aria-expanded="true"]{background:var(--brass);color:#fff}
+.map-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map-box{margin-top:14px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.map-box[hidden]{display:none}
+.map-box iframe{display:block;width:100%;height:300px;border:0}
+.map-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.map-ext{color:var(--brass);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+
 .order{margin:36px 0}
 .ways{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:14px}
 .way{border:1px solid var(--line);background:var(--panel);padding:20px}
@@ -78,7 +90,8 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 @media (max-width:720px){
 .split{grid-template-columns:1fr;min-height:0}.half{min-height:44vh;padding:32px 22px}.half.a{border-right:0}
 .photos,.photos.three{grid-template-columns:repeat(2,1fr)}
-.facts{grid-template-columns:1fr;gap:2px 0}.facts dd{margin-bottom:10px}.bank .facts{grid-template-columns:1fr}.ways{grid-template-columns:1fr}.or{text-align:center}}
+.facts{grid-template-columns:1fr;gap:2px 0}.facts dd{margin-bottom:10px}.bank .facts{grid-template-columns:1fr}.ways{grid-template-columns:1fr}.or{text-align:center}
+.map-box iframe{height:240px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.half::before{transition:none}}
 </style>
 </head>
@@ -195,7 +208,28 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 <h2><svg class="ic tit-ic" aria-hidden="true"><use href="#flame"/></svg><span>焼肉 inaB <span style="font-size:.55em;letter-spacing:.1em">=INAGAKI BEEF=</span></span></h2>
 <p class="lead">来年オープン予定の焼肉店です。</p>
 <dl class="facts">
-<dt>場所</dt><dd>能見台駅 徒歩2分</dd>
+<dt>場所</dt>
+<dd>
+  <div class="loc-row">
+    <span>能見台駅 徒歩2分</span>
+    <button type="button" class="map-btn" id="toggleMapBtn" aria-expanded="false" aria-controls="inabMapBox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+      <span>地図を見る</span>
+    </button>
+  </div>
+  <div class="map-box" id="inabMapBox" hidden>
+    <iframe
+      title="焼肉 inaB 周辺地図（神奈川県横浜市金沢区能見台通2-11 松尾ビル）"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=35.361595574888526,139.6294133111749&hl=ja&z=17&output=embed">
+    </iframe>
+    <div class="map-foot">
+      <span>〒236-0053 神奈川県横浜市金沢区能見台通2-11 松尾ビル</span>
+      <a class="map-ext" href="https://www.google.com/maps/search/?api=1&query=35.361595574888526,139.6294133111749" target="_blank" rel="noopener noreferrer">Googleマップで開く</a>
+    </div>
+  </div>
+</dd>
 <dt>オープン</dt><dd>来年予定</dd>
 <dt>特長</dt><dd>母体は芝浦食肉センターの卸業者</dd>
 <dt>営業時間</dt><dd>17:00〜23:00（予定）</dd>
@@ -223,5 +257,18 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 
 <a class="totop" href="#top" aria-label="トップへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <footer>© 株式会社 稲垣</footer>
+
+<script>
+const toggleMapBtn = document.getElementById('toggleMapBtn');
+const inabMapBox = document.getElementById('inabMapBox');
+if (toggleMapBtn && inabMapBox) {
+  toggleMapBtn.addEventListener('click', () => {
+    const isOpen = toggleMapBtn.getAttribute('aria-expanded') === 'true';
+    toggleMapBtn.setAttribute('aria-expanded', String(!isOpen));
+    inabMapBox.hidden = isOpen;
+    toggleMapBtn.querySelector('span').textContent = isOpen ? '地図を見る' : '地図を閉じる';
+  });
+}
+</script>
 </body>
 </html>
