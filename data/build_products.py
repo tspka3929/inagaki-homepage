@@ -1,0 +1,53 @@
+"""商品ポップ（印刷用）.xlsx から ../js/products.js を作成します。
+
+使い方（xlsxを更新したあと）:
+    cd data
+    python build_products.py
+
+必要なもの: Python 3 と openpyxl（pip install openpyxl）
+元データは「ポップ一覧」シートの 種別・商品名・金額・単価 の各列です。
+タブの並びは TABS の順、タブ内の並びはxlsxの行の順になります。
+"""
+import glob, json, os, sys
+import openpyxl
+
+TABS = ["野菜系", "その他①", "その他②", "肉系"]
+HERE = os.path.dirname(os.path.abspath(__file__))
+files = [f for f in glob.glob(os.path.join(HERE, "*.xlsx")) if not os.path.basename(f).startswith("~$")]
+if not files:
+    sys.exit("data フォルダに xlsx がありません")
+wb = openpyxl.load_workbook(files[0], data_only=True)
+ws = wb["ポップ一覧"] if "ポップ一覧" in wb.sheetnames else wb.worksheets[0]
+
+head = {c.value: c.column - 1 for c in ws[1] if c.value}
+for need in ("種別", "商品名", "金額", "単価"):
+    if need not in head:
+        sys.exit(f"1行目に「{need}」列が見つかりません")
+
+FW = str.maketrans("０１２３４５６７８９", "0123456789")
+def clean(v):
+    return str(v).replace("#", "").translate(FW).strip()
+
+items = []
+for row in ws.iter_rows(min_row=2, values_only=True):
+    cat = row[head["種別"]]
+    name = row[head["商品名"]]
+    if not cat or not name:
+        continue
+    if cat not in TABS:
+        print("未対応の種別をスキップ:", cat, name)
+        continue
+    price = row[head["金額"]]
+    if isinstance(price, float) and price.is_integer():
+        price = int(price)
+    unit = row[head["単価"]]
+    items.append({"cat": cat, "name": clean(name),
+                  "price": price if price not in ("", None) else None,
+                  "unit": clean(unit) if unit else ""})
+
+out = os.path.join(HERE, "..", "js", "products.js")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// data/build_products.py が自動作成するファイルです。直接編集せず、xlsxを更新して作り直してください。\n")
+    f.write("const PRODUCT_TABS = " + json.dumps(TABS, ensure_ascii=False) + ";\n")
+    f.write("const PRODUCTS = " + json.dumps(items, ensure_ascii=False, indent=1) + ";\n")
+print(f"{len(items)} 件を書き出しました: {os.path.normpath(out)}")
