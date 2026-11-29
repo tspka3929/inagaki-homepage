@@ -7,93 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f1f0ed;--fg:#1d2124;--mute:#5d646a;--line:#cfcdc6;--panel:#e7e5e0;--red:#8f2a24;--brass:#8a6a35;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181a;--fg:#e8e6e1;--mute:#9aa0a5;--line:#363b3f;--panel:#1e2225;--red:#c4574f;--brass:#c3a15f}}
-:root[data-theme="dark"]{--bg:#15181a;--fg:#e8e6e1;--mute:#9aa0a5;--line:#363b3f;--panel:#1e2225;--red:#c4574f;--brass:#c3a15f}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.9;font-size:16px}
-h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;letter-spacing:.06em;line-height:1.5;margin:0}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header.top{padding:28px 20px 20px;text-align:center}
-header.top p{margin:0;font-size:13px;color:var(--mute);letter-spacing:.2em}
-header.top h1{font-size:22px;margin-top:4px}
-.split{display:grid;grid-template-columns:1fr 1fr;min-height:68vh}
-.half{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 32px;color:#efede8;text-decoration:none;overflow:hidden;isolation:isolate}
-.half::before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .6s ease}
-.half.a::before{background:linear-gradient(160deg,#3a1f1d,#1a1213 70%)}
-.half.b::before{background:linear-gradient(160deg,#2f2a22,#15130f 70%)}
-.half:hover::before{transform:scale(1.04)}
-.half .photo{position:absolute;inset:0;z-index:-1;opacity:.0}
-.half .tag{font-size:13px;letter-spacing:.15em;opacity:.8}
-.half h2{font-size:clamp(28px,4vw,40px);margin:8px 0 14px}
-.half p{margin:0 0 18px;font-size:15px;max-width:30em;opacity:.9}
-.half .go{font-size:14px;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:2px}
-.half.a{border-right:1px solid #00000055}
-.half.a .tag{color:#e6a29b}.half.b .tag{color:#d9bf8a}
-.shop{padding:84px 0 40px}
-.shop h2{font-size:clamp(26px,4vw,34px)}
-.shop .lead{color:var(--mute);margin:10px 0 28px;max-width:38em}
-.facts{display:grid;grid-template-columns:7em 1fr;gap:10px 16px;margin:0 0 40px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.facts dt{color:var(--mute);font-size:14px}.facts dd{margin:0}
-.shop h2{display:flex;align-items:center;gap:14px}
-.ic{flex:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tit-ic{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;padding:10px;stroke-width:2}
-.shop.a .tit-ic{stroke:var(--red)}.shop.b .tit-ic{stroke:var(--brass)}
-.bgic{position:absolute;right:-3%;top:8%;width:min(68%,340px);height:auto;aspect-ratio:1;z-index:-1;opacity:.12;fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-
-/* 地図表示ボタン＆埋め込みエリア */
-.loc-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.map-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;font-family:inherit;font-size:13px;font-weight:500;color:var(--brass);background:transparent;border:1px solid var(--brass);border-radius:999px;cursor:pointer;transition:background .2s,color .2s;line-height:1.4}
-.map-btn:hover,.map-btn[aria-expanded="true"]{background:var(--brass);color:#fff}
-.map-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.map-box{margin-top:14px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
-.map-box[hidden]{display:none}
-.map-box iframe{display:block;width:100%;height:300px;border:0}
-.map-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
-.map-ext{color:var(--brass);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
-
-.order{margin:36px 0}
-.ways{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:14px}
-.way{border:1px solid var(--line);background:var(--panel);padding:20px}
-.way.sure{border-color:var(--red)}
-.way h4{margin:0 0 6px;font-size:16px}
-.way .big{display:block;font-family:"Shippori Mincho",serif;font-size:22px;font-weight:700;letter-spacing:.04em;text-decoration:none}
-.way p{margin:6px 0 0;color:var(--mute);font-size:14px;line-height:1.7}
-.badge{display:inline-block;background:var(--red);color:#fff;font-size:12px;line-height:1.7;padding:0 8px;margin-left:8px;font-weight:400}
-.or{align-self:center;color:var(--mute);font-size:14px}
-.bank{margin-top:16px;border:1px solid var(--line);padding:18px 20px}
-.bank .facts{margin:10px 0 0;border:0;padding:0;grid-template-columns:10em 1fr}
-.ordernote{margin:14px 0 0;font-size:14px;color:var(--mute)}
-.totop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;z-index:20;box-shadow:0 2px 10px #0003}
-.totop svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
-.photos.three{grid-template-columns:repeat(3,1fr)}
-.ph{aspect-ratio:4/3;background:var(--panel);border:1px dashed var(--line);display:flex;align-items:flex-end;padding:10px;font-size:13px;color:var(--mute)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-h3{font-size:19px;margin:36px 0 12px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td{padding:9px 4px;border-bottom:1px solid var(--line)}
-td:last-child{text-align:right;white-space:nowrap}
-.table-scroll{overflow-x:auto}
-ul.plain{margin:0;padding-left:1.2em}
-.note{background:var(--panel);padding:16px 20px;margin:28px 0;font-size:15px}
-.job{border:1px solid var(--line);padding:20px;margin-top:36px}
-.job strong{font-family:"Shippori Mincho",serif;font-size:18px}
-.job p{margin:6px 0 0;color:var(--mute);font-size:15px}
-footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line);margin-top:60px}
-.back{display:inline-block;margin-top:28px;font-size:14px}
-@media (max-width:720px){
-.split{grid-template-columns:1fr;min-height:0}.half{min-height:44vh;padding:32px 22px}.half.a{border-right:0}
-.photos,.photos.three{grid-template-columns:repeat(2,1fr)}
-.facts{grid-template-columns:1fr;gap:2px 0}.facts dd{margin-bottom:10px}.bank .facts{grid-template-columns:1fr}.ways{grid-template-columns:1fr}.or{text-align:center}
-.map-box iframe{height:240px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.half::before{transition:none}}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -136,7 +50,7 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 <dt>営業時間</dt><dd>7:00〜17:00</dd>
 <dt>定休日</dt><dd>水曜日</dd>
 <dt>電話</dt><dd><a href="tel:09063962498">090-6396-2498</a></dd>
-<dt>その他</dt><dd>予約注文・お取り寄せを承ります</dd>
+<dt>ご予約</dt><dd>予約注文・お取り寄せを承ります。<a href="#order">方法とお振込先を見る</a></dd>
 </dl>
 
 <div class="photos">
@@ -148,35 +62,14 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 </div>
 
 <h3>商品一覧</h3>
-<div class="table-scroll"><table>
-<tr><td>白菜キムチ（小）</td><td>300円</td></tr>
-<tr><td>白菜キムチ（大）</td><td>480円</td></tr>
-<tr><td>白菜キムチ（特大）</td><td>1,280円</td></tr>
-<tr><td>チャンジャ（小）</td><td>250円</td></tr>
-<tr><td>チャンジャ（大）</td><td>480円</td></tr>
-<tr><td>チャンジャ（特大）</td><td>1,500円</td></tr>
-<tr><td>カクテキ</td><td>300円</td></tr>
-<tr><td>青ネギキムチ</td><td>250円</td></tr>
-<tr><td>ニラキムチ</td><td>400円</td></tr>
-<tr><td>オクラキムチ</td><td>350円</td></tr>
-<tr><td>塩辛キムチ</td><td>350円</td></tr>
-<tr><td>酢ミソ（中）</td><td>250円</td></tr>
-<tr><td>酢ミソ（大）</td><td>450円</td></tr>
-<tr><td>豚耳（酢みそ付）</td><td>400円</td></tr>
-<tr><td>豚足（酢みそ付）</td><td>550円</td></tr>
-<tr><td>豚足2本（酢みそなし）</td><td>750円</td></tr>
-<tr><td>豚足2本 カット済み（酢みそなし）</td><td>900円</td></tr>
-<tr><td>ハマジャーキー</td><td>600円</td></tr>
-<tr><td>牛すじ</td><td>990円</td></tr>
-</table></div>
+<div class="tabs" id="productTabs">
+<div class="tab-list" role="tablist" aria-label="商品の種別"></div>
+<div class="tab-panels"></div>
+<noscript><p class="ask">商品一覧の表示にはJavaScriptが必要です。お電話でお問い合わせください：<a href="tel:09063962498">090-6396-2498</a></p></noscript>
+</div>
+<a class="to-order" href="#order">ご予約・お取り寄せはこちら</a>
 
-<h3>精肉</h3>
-<ul class="plain">
-<li>国産牛：カイノミ、上小肉、オトシ、アキレス、ホホ、テール</li>
-<li>国産ハーブ豚：肩ロース、バラ</li>
-</ul>
-
-<div class="order">
+<div class="order" id="order">
 <h3>ご予約・お取り寄せ</h3>
 <div class="ways">
 <div class="way"><h4>① お電話で受付</h4><a class="big" href="tel:09063962498">090-6396-2498</a><p>営業時間内にお電話ください。</p></div>
@@ -258,17 +151,7 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 <a class="totop" href="#top" aria-label="トップへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <footer>© 株式会社 稲垣</footer>
 
-<script>
-const toggleMapBtn = document.getElementById('toggleMapBtn');
-const inabMapBox = document.getElementById('inabMapBox');
-if (toggleMapBtn && inabMapBox) {
-  toggleMapBtn.addEventListener('click', () => {
-    const isOpen = toggleMapBtn.getAttribute('aria-expanded') === 'true';
-    toggleMapBtn.setAttribute('aria-expanded', String(!isOpen));
-    inabMapBox.hidden = isOpen;
-    toggleMapBtn.querySelector('span').textContent = isOpen ? '地図を見る' : '地図を閉じる';
-  });
-}
-</script>
+<script src="js/products.js" defer></script>
+<script src="js/script.js" defer></script>
 </body>
 </html>
