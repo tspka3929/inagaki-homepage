@@ -6,15 +6,16 @@ a{color:inherit}
 .ic{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .bar{max-width:1080px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-family:"Yuji Boku","Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.6rem;font-weight:400;letter-spacing:.14em;color:var(--navy);text-decoration:none;border-left:5px solid var(--red);padding-left:12px}
+.logo{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;font-size:1.5rem;font-weight:400;letter-spacing:.12em;color:var(--navy);text-decoration:none;border-left:5px solid var(--red);padding-left:12px}
 nav a{margin-left:18px;font-size:.9rem;text-decoration:none;color:var(--mute)}
 nav a:hover{color:var(--sky)}
 .hero{background:linear-gradient(180deg,#fff 0%,#e8f3f8 100%);border-bottom:1px solid var(--line)}
 .hero .in{max-width:1080px;margin:auto;padding:70px 20px 76px}
 .hero small{letter-spacing:.25em;color:var(--sky)}
 .hero .company{margin:8px 0 14px;line-height:0}
-.hero .company svg{width:min(100%,800px);height:auto;display:block}
-.brush{font-family:"Yuji Boku","Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif}
+.hero .company svg{width:min(100%,570px);height:auto;display:block}
+.brush{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+.seal{font-family:"Yuji Boku","Hiragino Mincho ProN","Yu Mincho",serif}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero .catch{font-size:clamp(1.1rem,3vw,1.5rem);font-weight:700;color:var(--navy);margin-bottom:8px;border-top:3px solid var(--red);padding-top:16px;display:inline-block}
 .hero p{max-width:620px;color:var(--mute)}
@@ -64,3 +65,10 @@ footer{background:var(--navy);color:#cfe0ea;text-align:center;padding:32px 20px;
 footer b{font-size:1.2rem;letter-spacing:.14em;color:#fff}
 #top{position:fixed;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 @media(max-width:640px){nav{display:none}.hero .in{padding:60px 20px}th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:2px}}
+/* 焼肉店の店名：焼肉 : アンドリュウ : ~ &龍 ~ = 4 : 6 : 3 */
+.nm-yk{font-size:.667em}
+.nm-sub{font-size:.5em;letter-spacing:.1em}
+/* 店舗カードのアイコン（店舗ページと同じ唐辛子・炎） */
+.shop .shop-ic{width:52px;height:52px;padding:10px;border:1px solid rgba(255,255,255,.55);border-radius:50%;stroke-width:2.6;vertical-align:middle}
+.shop{position:relative;overflow:hidden;isolation:isolate}
+.shop .shop-bgic{position:absolute;right:-4%;top:6%;width:min(52%,220px);height:auto;aspect-ratio:1;z-index:-1;opacity:.14;fill:none;stroke:#fff;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}

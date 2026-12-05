@@ -7,8 +7,8 @@
 <meta name="description" content="株式会社稲垣は、東京都中央卸売市場食肉市場から屠畜後すぐに出荷する、鮮度抜群の国産牛（内臓系中心）の食肉卸売業者です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/company.css">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/company.css?v=11">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -20,6 +20,8 @@
 <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></symbol>
 <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-6h6v6"/></symbol>
+<symbol id="i-chili" viewBox="0 0 64 64"><path d="M38 10C30 8 24 14 26 24C28 36 24 46 14 54C30 54 44 44 44 28C44 22 42 16 38 10Z"/><path d="M38 10C40 6 44 6 46 8"/></symbol>
+<symbol id="i-flame" viewBox="0 0 64 64"><path d="M32 6C36 18 50 24 48 40C47 52 38 58 32 58C24 58 16 52 16 40C16 32 22 28 24 20C28 24 30 20 32 6Z"/><path d="M32 36C36 42 40 44 38 50C37 54 27 54 26 50C25 44 30 42 32 36Z"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
 </defs></svg>
 
@@ -31,23 +33,24 @@
 
 <div class="hero"><div class="in">
 <small>INAGAKI CO., LTD.｜食肉卸売業</small>
-<h1 class="company"><span class="sr">株式会社 稲垣</span>
-<!-- 筆文字ロゴ：差し替える場合は images/logo.png を <img> で置いてください -->
-<svg viewBox="0 0 980 230" role="img" aria-hidden="true">
+<h1 class="company"><span class="sr">株式会社 稲垣 = INAGAKI BEEF =</span>
+<!-- 社名ロゴ：「株式会社」「稲垣」「= INAGAKI BEEF =」は文字（フォントは .brush）。赤い印だけ筆文字（.seal） -->
+<svg viewBox="0 0 698 270" role="img" aria-hidden="true">
 <defs>
 <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
 <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2" result="n"/>
 <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
 </filter>
 </defs>
-<g class="brush" fill="#16130f">
-<text x="20" y="196" font-size="84">株式会社</text>
+<g class="brush" fill="#12304a">
+<text x="20" y="196" font-size="78" font-weight="400" letter-spacing="2">株式会社</text>
+<text x="364" y="196" font-size="104" font-weight="400"><tspan>稲</tspan><tspan dx="20">垣</tspan></text>
+<text x="678" y="250" font-size="24" font-weight="400" text-anchor="end" letter-spacing="7" fill="#5d6b78">= INAGAKI BEEF =</text>
 </g>
-<image href="images/inagaki-brush.png" x="372" y="10" width="520" height="203" preserveAspectRatio="xMidYMax meet"/>
-<g filter="url(#rough)" class="brush">
-<rect x="895" y="130" width="66" height="66" fill="#c23b3b"/>
-<text x="928" y="161" font-size="29" fill="#fff" text-anchor="middle">稲</text>
-<text x="928" y="190" font-size="29" fill="#fff" text-anchor="middle">垣</text>
+<g filter="url(#rough)" class="seal">
+<rect x="612" y="130" width="66" height="66" fill="#c23b3b"/>
+<text x="645" y="161" font-size="29" fill="#fff" text-anchor="middle">稲</text>
+<text x="645" y="190" font-size="29" fill="#fff" text-anchor="middle">垣</text>
 </g></svg></h1>
 <p class="catch">屠畜後すぐに出荷する、鮮度抜群の国産牛をお届け。</p>
 <p>東京都中央卸売市場食肉市場から直送。<br>内臓系を中心に、全て国産牛を取り扱っています。</p>
@@ -75,8 +78,8 @@
 <section id="shops"><div class="w">
 <h2>店舗のご案内</h2><p class="sub">OUR SHOPS</p>
 <div class="shops">
-<a class="shop kimchi" href="shops/#shop1"><svg class="ic"><use href="#i-store"/></svg><h3>稲垣商店</h3><p>横浜南部市場 食の専門店街。<br>キムチ・精肉の専門店。<br>店内で製造から販売まで。</p><em>店舗ページへ →</em></a>
-<a class="shop inab" href="shops/#shop2"><svg class="ic"><use href="#i-store"/></svg><h3>焼肉 アンドリュウ <span style="font-size:.55em;letter-spacing:.1em">~ &amp;龍 ~</span></h3><p>能見台駅 徒歩2分。<br>来年オープン予定。</p><em>店舗ページへ →</em></a>
+<a class="shop kimchi" href="shops/#shop1"><svg class="shop-bgic" aria-hidden="true"><use href="#i-chili"/></svg><svg class="ic shop-ic" aria-hidden="true"><use href="#i-chili"/></svg><h3>稲垣商店</h3><p>横浜南部市場 食の専門店街。<br>キムチ・精肉の専門店。<br>店内で製造から販売まで。</p><em>店舗ページへ →</em></a>
+<a class="shop inab" href="shops/#shop2"><svg class="shop-bgic" aria-hidden="true"><use href="#i-flame"/></svg><svg class="ic shop-ic" aria-hidden="true"><use href="#i-flame"/></svg><h3><span class="nm-yk">焼肉</span> アンドリュウ <span class="nm-sub">~ &amp;龍 ~</span></h3><p>能見台駅 徒歩2分。<br>来年オープン予定。</p><em>店舗ページへ →</em></a>
 </div></div></section>
 
 <section id="company" class="alt"><div class="w" style="max-width:760px">

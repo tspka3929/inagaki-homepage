@@ -117,3 +117,6 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 .lightbox img{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto;margin:0 auto}
 .lightbox .lb-cap{margin:10px 0 0;color:#fff;font-size:15px}
 .lightbox .lb-close{position:fixed;top:12px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+/* 焼肉店の店名：焼肉 : アンドリュウ : ~ &龍 ~ = 4 : 6 : 3 */
+.nm-yk{font-size:.667em}
+.nm-sub{font-size:.5em;letter-spacing:.1em}
