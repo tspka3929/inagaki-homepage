@@ -109,3 +109,11 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 /* アルバイト募集の枠線：店舗のイメージカラー */
 .shop.a .job{border-color:var(--red)}
 .shop.b .job{border-color:var(--brass)}
+/* 写真の拡大表示 */
+.pic a.zoom{display:block;cursor:zoom-in}
+.pic a.zoom:hover img{opacity:.85}
+.lightbox{padding:0;border:0;background:transparent;max-width:94vw;max-height:94vh;overflow:visible;text-align:center}
+.lightbox::backdrop{background:rgba(0,0,0,.85)}
+.lightbox img{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto;margin:0 auto}
+.lightbox .lb-cap{margin:10px 0 0;color:#fff;font-size:15px}
+.lightbox .lb-close{position:fixed;top:12px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:28px;line-height:1;cursor:pointer}

@@ -60,3 +60,28 @@ if (toggleMapBtn && inabMapBox) {
   }
   select(0);
 })();
+
+// 写真のクリックで拡大表示
+(function () {
+  const links = document.querySelectorAll('.pic a.zoom');
+  if (!links.length || typeof HTMLDialogElement === 'undefined') return;
+  const dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.innerHTML = '<button type="button" class="lb-close" aria-label="閉じる">×</button><img alt=""><p class="lb-cap"></p>';
+  document.body.appendChild(dlg);
+  const img = dlg.querySelector('img');
+  const cap = dlg.querySelector('.lb-cap');
+  links.forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const t = a.querySelector('img');
+      img.src = a.getAttribute('href');
+      img.alt = t ? t.alt : '';
+      const fc = a.closest('figure').querySelector('figcaption');
+      cap.textContent = fc ? fc.textContent : '';
+      dlg.showModal();
+    });
+  });
+  // 写真以外（背景・×ボタン）のクリックで閉じる
+  dlg.addEventListener('click', (e) => { if (e.target !== img) dlg.close(); });
+})();
