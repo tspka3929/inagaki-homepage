@@ -32,9 +32,28 @@ if (toggleMapBtn && inabMapBox) {
     panel.id = 'panel-' + i; panel.setAttribute('aria-labelledby', btn.id);
     const wrap = document.createElement('div'); wrap.className = 'table-scroll';
     const table = document.createElement('table');
-    PRODUCTS.filter((p) => p.cat === name).forEach((p) => {
+    const photos = typeof PRODUCT_PHOTOS === 'undefined' ? {} : PRODUCT_PHOTOS;
+    const items = PRODUCTS.filter((p) => p.cat === name);
+    // タブ内に写真つきの商品が1つでもあれば、写真のない商品にも同じ幅の空きを入れて名前をそろえる
+    const anyPhoto = items.some((p) => photos[p.name]);
+    items.forEach((p) => {
       const tr = table.insertRow();
-      tr.insertCell().textContent = p.name;
+      const nameCell = tr.insertCell();
+      if (anyPhoto) {
+        const src = photos[p.name];
+        if (src) {
+          const a = document.createElement('a');
+          a.className = 'zoom thumb'; a.href = src; a.dataset.caption = p.name;
+          a.setAttribute('aria-label', p.name + 'の写真を拡大');
+          const im = document.createElement('img');
+          im.src = src; im.alt = ''; im.loading = 'lazy'; im.width = 48; im.height = 36;
+          a.appendChild(im); nameCell.appendChild(a);
+        } else {
+          const sp = document.createElement('span'); sp.className = 'thumb'; sp.setAttribute('aria-hidden', 'true');
+          nameCell.appendChild(sp);
+        }
+      }
+      nameCell.appendChild(document.createTextNode(p.name));
       const td = tr.insertCell();
       const v = yen(p.price);
       if (v) { td.textContent = v; } else { const s = document.createElement('span'); s.className = 'ask'; s.textContent = 'お問い合わせください'; td.appendChild(s); }
@@ -63,7 +82,7 @@ if (toggleMapBtn && inabMapBox) {
 
 // 写真のクリックで拡大表示
 (function () {
-  const links = document.querySelectorAll('.pic a.zoom');
+  const links = document.querySelectorAll('a.zoom');
   if (!links.length || typeof HTMLDialogElement === 'undefined') return;
   const dlg = document.createElement('dialog');
   dlg.className = 'lightbox';
@@ -77,8 +96,10 @@ if (toggleMapBtn && inabMapBox) {
       const t = a.querySelector('img');
       img.src = a.getAttribute('href');
       img.alt = t ? t.alt : '';
-      const fc = a.closest('figure').querySelector('figcaption');
-      cap.textContent = fc ? fc.textContent : '';
+      const fig = a.closest('figure');
+      const fc = fig ? fig.querySelector('figcaption') : null;
+      cap.textContent = a.dataset.caption || (fc ? fc.textContent : '');
+      if (!img.alt) img.alt = cap.textContent;
       dlg.showModal();
     });
   });

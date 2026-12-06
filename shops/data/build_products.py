@@ -7,6 +7,7 @@
 必要なもの: Python 3 と openpyxl（pip install openpyxl）
 元データは「ポップ一覧」シートの 種別・商品名・金額・単価 の各列です。
 タブの並びは TABS の順、タブ内の並びはxlsxの行の順になります。
+最後に build_photos.py も実行し、商品の写真（サムネイル）の一覧も作り直します。
 """
 import glob, json, os, sys
 import openpyxl
@@ -51,3 +52,7 @@ with open(out, "w", encoding="utf-8") as f:
     f.write("const PRODUCT_TABS = " + json.dumps(TABS, ensure_ascii=False) + ";\n")
     f.write("const PRODUCTS = " + json.dumps(items, ensure_ascii=False, indent=1) + ";\n")
 print(f"{len(items)} 件を書き出しました: {os.path.normpath(out)}")
+
+# 商品名に合う写真の一覧（js/product-photos.js）も作り直す
+import build_photos
+build_photos.build()

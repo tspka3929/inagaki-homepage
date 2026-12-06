@@ -93,6 +93,18 @@ const PRODUCTS = [
  },
  {
   "cat": "野菜系",
+  "name": "ニンニクキムチ",
+  "price": 350,
+  "unit": ""
+ },
+ {
+  "cat": "野菜系",
+  "name": "らっきょうキムチ",
+  "price": 350,
+  "unit": ""
+ },
+ {
+  "cat": "野菜系",
   "name": "ザーサイキムチ",
   "price": null,
   "unit": ""
@@ -124,6 +136,12 @@ const PRODUCTS = [
  {
   "cat": "その他①",
   "name": "サキイカキムチ",
+  "price": 400,
+  "unit": ""
+ },
+ {
+  "cat": "その他①",
+  "name": "ほたて貝ひもキムチ",
   "price": 400,
   "unit": ""
  },
@@ -196,8 +214,8 @@ const PRODUCTS = [
  {
   "cat": "肉系",
   "name": "国産牛 オトシ",
-  "price": null,
-  "unit": ""
+  "price": "4320～",
+  "unit": "@4000/kg"
  },
  {
   "cat": "肉系",
