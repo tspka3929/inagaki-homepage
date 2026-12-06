@@ -7,8 +7,12 @@
 <meta name="description" content="株式会社稲垣は、東京都中央卸売市場食肉市場から屠畜後すぐに出荷する、鮮度抜群の国産牛（内臓系中心）の食肉卸売業者です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400&family=Yuji+Boku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400&family=Yuji+Boku&family=Dela+Gothic+One&family=Klee+One:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/company.css?v=11">
+<!-- デザイン切替（いつもの／今風（試作））: 今風は html に class="trend" が付いたときだけ効く -->
+<link rel="stylesheet" href="css/switch.css?v=1">
+<link rel="stylesheet" href="css/trend.css?v=1">
+<script>try{if(localStorage.getItem("inagaki-design")==="trend")document.documentElement.classList.add("trend")}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -33,6 +37,9 @@
 
 <div class="hero"><div class="in">
 <small>INAGAKI CO., LTD.｜食肉卸売業</small>
+<!-- ここから2つは「今風」デザインのときだけ表示 -->
+<p class="t-only t-big" data-split><span class="l1">鮮度が、</span><span class="l2"><em>ちがう。<svg class="scrib" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 58 C 10 22, 96 6, 168 12 S 296 38, 284 70 S 160 108, 76 98 S 2 70, 30 30"/></svg></em></span></p>
+<p class="t-only t-hand">市場から、<br>まっすぐ。<svg class="arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 46 C 28 12, 70 6, 108 30"/><path d="M92 18 L109 31 L91 41"/></svg></p>
 <h1 class="company"><span class="sr">株式会社 稲垣 = INAGAKI BEEF =</span>
 <!-- 社名ロゴ：「株式会社」「稲垣」「= INAGAKI BEEF =」は文字（フォントは .brush）。赤い印だけ筆文字（.seal） -->
 <svg viewBox="0 0 698 270" role="img" aria-hidden="true">
@@ -60,7 +67,7 @@
 
 <section id="about"><div class="w">
 <h2>事業内容</h2><p class="sub">ABOUT US</p>
-<p class="lead">東京都中央卸売市場食肉市場から、屠畜後すぐに出荷。<br>卸売業者・精肉業者・焼肉店など、多くのお取引先様にご利用いただいています。</p>
+<p class="lead">東京都中央卸売市場食肉市場から、<span class="k">屠畜後すぐに出荷</span>。<br>卸売業者・精肉業者・焼肉店など、多くのお取引先様にご利用いただいています。</p>
 <div class="grid">
 <div class="card main"><svg class="ic"><use href="#i-truck"/></svg><h3>「生」での配送がメイン</h3><p>冷凍していない鮮度抜群の生の商品を、市場からそのままお届けします。</p></div>
 <div class="card"><svg class="ic"><use href="#i-bolt"/></svg><h3>屠畜後すぐに出荷</h3><p>市場から出荷後すぐに。<br>鮮度が違います。</p></div>
@@ -72,7 +79,7 @@
 <section id="frozen" class="alt small"><div class="w">
 <div class="note"><svg class="ic"><use href="#i-snow"/></svg>
 <div><h3>超低温冷凍品の在庫もございます</h3>
-<p>小腸・大腸・テール・タンなどは、-40℃〜-60℃以下で急速凍結・保管した商品もご用意しています。<br>鮮度を保ったまま長期保存でき、必要な分だけ解凍して使えるため、在庫管理やロス削減にも便利です。<br>ご希望の方はお問い合わせください。</p></div></div>
+<p>小腸・大腸・テール・タンなどは、<span class="k">-40℃〜-60℃以下で急速凍結</span>・保管した商品もご用意しています。<br>鮮度を保ったまま長期保存でき、必要な分だけ解凍して使えるため、在庫管理やロス削減にも便利です。<br>ご希望の方はお問い合わせください。</p></div></div>
 </div></section>
 
 <section id="shops"><div class="w">
@@ -113,6 +120,7 @@
 
 <footer><b>株式会社 稲垣</b><br><a href="shops/" style="text-decoration:underline">稲垣商店・焼肉 アンドリュウ のページへ</a><br>〒258-0019 神奈川県横浜市磯子区西町14-3 畜産センタービル 1F</footer>
 <a id="top" href="#top-anchor" aria-label="トップへ戻る"><svg class="ic"><use href="#i-up"/></svg></a>
+<script src="js/trend.js?v=1"></script>
 <script src="js/company.js"></script>
 </body>
 </html>

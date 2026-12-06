@@ -1,0 +1,15 @@
+/* デザイン切替ボタン（トップページ・店舗ページ共通）。どちらのデザインでも同じ見た目 */
+.ds-bar{position:relative;z-index:30;display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 12px;background:#0f1a22;color:#cfd8de;font:13px/1.4 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.ds-lbl{letter-spacing:.2em;opacity:.75}
+.ds-sw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;background:rgba(255,255,255,.1);border-radius:999px}
+.ds-sw button{position:relative;z-index:1;padding:5px 16px;border:0;border-radius:999px;background:none;color:inherit;font:inherit;white-space:nowrap;cursor:pointer;transition:color .3s,transform .15s}
+.ds-sw button:hover{color:#fff}
+.ds-sw button:active{transform:scale(.95)}
+.ds-sw button[aria-pressed="true"]{color:#0f1a22;font-weight:700}
+.ds-sw button:focus-visible{outline:2px solid #7cc4e0;outline-offset:2px}
+.ds-knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:#fff;border-radius:999px;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.trend .ds-knob{transform:translateX(100%)}
+.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 「今風」のときだけ出す要素 */
+.t-only{display:none}
+@media (prefers-reduced-motion:reduce){.ds-knob,.ds-sw button{transition:none}}

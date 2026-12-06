@@ -6,8 +6,12 @@
 <title>株式会社 稲垣｜稲垣商店・焼肉 アンドリュウ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&family=Dela+Gothic+One&family=Klee+One:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=6">
+<!-- デザイン切替（いつもの／今風（試作））: 今風は html に class="trend" が付いたときだけ効く -->
+<link rel="stylesheet" href="../css/switch.css?v=1">
+<link rel="stylesheet" href="css/trend.css?v=1">
+<script>try{if(localStorage.getItem("inagaki-design")==="trend")document.documentElement.classList.add("trend")}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -16,7 +20,7 @@
 </defs></svg>
 <header class="top" id="top">
 <p><a href="../">株式会社 稲垣</a></p>
-<h1>稲垣商店 ／ 焼肉 アンドリュウ</h1>
+<h1 data-split><span class="nw">稲垣商店</span> ／ <span class="nw">焼肉 アンドリュウ<span class="t-only nm-sub"> ~ &amp;龍 ~</span></span></h1>
 </header>
 
 <main>
@@ -38,7 +42,7 @@
 </section>
 
 <section class="wrap" style="padding-top:64px;text-align:center">
-<p style="max-width:34em;margin:0 auto">どちらの店も、母体は芝浦食肉センターの卸業者である株式会社 稲垣。<br>肉を知る会社だからこそできる、キムチと焼肉をお届けします。</p>
+<p class="intro" style="max-width:34em;margin:0 auto">どちらの店も、母体は芝浦食肉センターの卸業者である株式会社 稲垣。<br><span class="k">肉を知る会社だからこそ</span>できる、キムチと焼肉をお届けします。</p>
 </section>
 
 <!-- 店舗① -->
@@ -46,7 +50,7 @@
 <div class="shop-head">
 <div class="shop-head-txt">
 <h2><svg class="ic tit-ic" aria-hidden="true"><use href="#chili"/></svg><span>稲垣商店</span></h2>
-<p class="lead">キムチ専門店。<br>製造から販売まで、すべて店内で行っています。</p>
+<p class="lead">キムチ専門店。<br>製造から販売まで、<span class="k">すべて店内で</span>行っています。</p>
 </div>
 <img class="shop-head-img" src="images/inagaki-shoten/inagaki-shoten-top.jpg" alt="稲垣商店のキムチづくり（白菜の塩漬けから、手作業での仕込み、パック詰めまで）" width="1600" height="900">
 </div>
@@ -163,5 +167,6 @@
 <script src="js/products.js" defer></script>
 <script src="js/product-photos.js" defer></script>
 <script src="js/script.js?v=3" defer></script>
+<script src="../js/trend.js?v=1" defer></script>
 </body>
 </html>

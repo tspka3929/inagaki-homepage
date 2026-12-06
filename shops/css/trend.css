@@ -1,0 +1,127 @@
+/* =========================================================
+   今風デザイン（試作）… html に class="trend" が付いたときだけ効きます
+   ① 大きくて主張する文字　② 人の手の温かみ　③ 控えめな動き
+   ========================================================= */
+.trend{--dela:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;--hand:"Klee One","Hiragino Maru Gothic ProN",cursive}
+
+/* ---------- ページの見出し：特大・左寄せ、1文字ずつ現れる ---------- */
+.trend header.top{max-width:1000px;margin:0 auto;padding:44px 24px 34px;text-align:left}
+.trend header.top p{letter-spacing:.3em}
+.trend header.top h1{margin-top:8px;font-family:var(--dela);font-weight:400;font-size:clamp(2.3rem,7.4vw,5rem);line-height:1.12;letter-spacing:.01em}
+.trend [data-split].play .ch{display:inline-block;animation:t-rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * 60ms + 80ms)}
+@keyframes t-rise{from{opacity:0;transform:translateY(.45em) rotate(8deg);filter:blur(8px)}}
+
+/* ---------- 2つの店：大きさと高さをずらし、角を不規則に丸める ---------- */
+.trend .split{grid-template-columns:1.2fr 1fr;gap:18px;padding:0 18px;min-height:64vh;align-items:stretch}
+.trend .half{border-radius:40px 60px 36px 64px/60px 36px 64px 40px;box-shadow:0 26px 44px -28px rgba(0,0,0,.6);transition:transform .4s ease,box-shadow .4s ease}
+.trend .half.a{border-right:0}
+.trend .half.b{margin-top:56px}
+.trend .half.a::before{background:radial-gradient(70% 60% at 85% 8%,rgba(214,90,74,.75),transparent 70%),linear-gradient(160deg,#4a1f1c,#1a1213 75%)}
+.trend .half.b::before{background:radial-gradient(70% 60% at 85% 8%,rgba(176,128,70,.6),transparent 70%),linear-gradient(160deg,#3a3025,#15130f 75%)}
+.trend .half h2{font-family:var(--dela);font-weight:400;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.15}
+.trend .half .go{padding:9px 20px;border:0;border-radius:999px;background:rgba(255,255,255,.14);transition:background .3s,color .3s,transform .3s}
+.trend .half .go::after{content:" →"}
+.trend .half:hover{transform:translateY(-5px) rotate(-.3deg)}
+.trend .half:hover .go{background:#fff;color:#1a1213;transform:translateX(4px)}
+.trend .half .bgic{transition:transform .8s ease}
+.trend .half:hover .bgic{transform:rotate(-8deg) scale(1.06)}
+.trend .half .nm-sub{display:inline-block;white-space:nowrap}
+.trend .half:focus-visible{outline:3px solid var(--brass);outline-offset:4px}
+
+/* ひとことは手書き風の文字で */
+.trend .intro{font-family:var(--hand);font-weight:600;font-size:clamp(1.1rem,2.2vw,1.3rem);line-height:2.1}
+
+/* ---------- 各店舗 ---------- */
+.trend .shop h2{font-family:var(--dela);font-weight:400;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.2}
+.trend .tit-ic{border:0;background:var(--panel);border-radius:58% 42% 55% 45%/48% 58% 42% 52%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.trend .shop-head:hover .tit-ic{transform:rotate(-10deg) scale(1.06)}
+.trend .shop-head-img{border:0;border-radius:30px 46px 26px 50px/46px 26px 50px 30px;transform:rotate(1.2deg);box-shadow:0 20px 36px -22px rgba(0,0,0,.55);transition:transform .5s ease}
+.trend .shop-head-img:hover{transform:rotate(0) scale(1.02)}
+.trend .facts{border:0;padding:22px 26px;background:var(--panel);border-radius:22px 30px 20px 32px/30px 20px 32px 22px}
+.trend .bank .facts,.trend .job .facts{background:none;padding:0;border-radius:0}
+/* 大事な言葉に、手で引いたマーカー */
+.trend .k{font-weight:700;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12 C 60 6, 120 16, 180 9 S 270 7, 297 11' fill='none' stroke='%23c4574f' stroke-width='12' stroke-linecap='round' opacity='.3'/%3E%3C/svg%3E") 0 88%/0% .55em no-repeat;transition:background-size 1s ease .5s}
+.trend .on .k,.trend .intro .k{background-size:100% .55em}
+
+/* 写真：きっちり並べず、プリントした写真を置いたように */
+.trend .photos{gap:22px 18px;padding:10px 4px 18px}
+.trend .pic,.trend .photos>.ph{background:#fffdf8;padding:8px 8px 6px;border-radius:6px;box-shadow:0 12px 24px -14px rgba(0,0,0,.45);transform:rotate(-1.6deg);transition:transform .4s ease,box-shadow .4s ease}
+.trend .photos>:nth-child(even){transform:translateY(12px) rotate(1.3deg)}
+.trend .photos>:nth-child(3n){transform:rotate(-.6deg)}
+.trend .pic img{border:0;border-radius:3px}
+.trend .pic figcaption{margin-top:6px;font-family:var(--hand);font-weight:600;font-size:15px;color:#3a3a3a}
+.trend .pic:hover{transform:rotate(0) scale(1.04);box-shadow:0 20px 34px -16px rgba(0,0,0,.5);z-index:1;position:relative}
+.trend .photos>.ph{border:0;color:#8a8a8a;font-family:var(--hand);font-weight:600}
+
+/* 商品一覧のタブ：押せる形に */
+.trend .tab-list{flex-wrap:wrap;gap:8px;border-bottom:0;margin-bottom:6px}
+.trend .tab{flex:1 1 auto;margin:0;padding:10px 18px;border:0;border-radius:999px;background:var(--panel);transition:background .25s,color .25s,transform .2s}
+.trend .tab:hover{transform:translateY(-2px)}
+.trend .tab:active{transform:scale(.96)}
+.trend .tab[aria-selected="true"]{background:var(--red);color:#fff;border:0}
+.trend tbody tr{transition:background .2s}
+.trend tbody tr:hover{background:var(--panel)}
+.trend a.thumb img{border-radius:8px;transition:transform .25s ease}
+.trend a.thumb:hover img{transform:scale(1.18);opacity:1}
+.trend .to-order,.trend .back{display:inline-flex;align-items:center;gap:.4em;padding:10px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.trend .back{background:var(--panel);color:var(--fg)}
+.trend .to-order::after{content:"→";transition:transform .25s ease}
+.trend .to-order:hover,.trend .back:hover{transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(0,0,0,.5)}
+.trend .to-order:hover::after{transform:translateX(4px)}
+.trend .to-order:active,.trend .back:active,.trend .map-btn:active{transform:scale(.96)}
+
+/* ご予約・お振込先 */
+.trend .way,.trend .bank{border-radius:24px 32px 22px 34px/32px 22px 34px 24px;transition:transform .3s ease,box-shadow .3s ease}
+.trend .way:hover{transform:translateY(-4px);box-shadow:0 16px 28px -18px rgba(0,0,0,.45)}
+.trend .way .big{font-family:var(--dela);font-weight:400;font-size:clamp(1.5rem,3.4vw,1.9rem)}
+.trend .badge{font-family:var(--hand);font-weight:600;border-radius:4px;transform:rotate(-4deg);display:inline-block}
+.trend .or{font-family:var(--hand);font-weight:600}
+
+/* アルバイト募集：テープで貼ったメモ風 */
+.trend .job{position:relative;border:0;background:color-mix(in srgb,var(--panel) 70%,var(--bg));border-radius:6px 20px 8px 16px;box-shadow:0 16px 30px -20px rgba(0,0,0,.5);transform:rotate(-.8deg);margin-top:48px}
+.trend .job::before{content:"";position:absolute;top:-12px;left:calc(50% - 56px);width:112px;height:26px;background:color-mix(in srgb,var(--red) 22%,transparent);transform:rotate(-3deg);border-radius:2px}
+.trend .job strong{font-family:var(--dela);font-weight:400;font-size:1.5rem}
+
+.trend .totop{transition:transform .25s ease}
+.trend .totop:hover{transform:translateY(-4px)}
+
+/* スクロールで、ふわっと現れる */
+.trend .rv{transition:opacity .8s ease var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .4s ease,box-shadow .4s ease}
+.trend .rv:not(.on){opacity:0;translate:0 28px}
+.trend .shop h2.rv{transition:opacity .8s ease var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+
+@media (max-width:720px){
+  .trend header.top{padding:36px 30px 26px}
+  .trend .split{grid-template-columns:1fr;padding:0 14px;gap:16px}
+  .trend .half.b{margin-top:0;margin-left:22px}
+  .trend .half.a{margin-right:22px}
+}
+/* 動きを減らす設定の人には、動きなしで */
+@media (prefers-reduced-motion:reduce){
+  .trend *,.trend *::before,.trend *::after{animation:none!important;transition:none!important}
+  .trend .rv:not(.on){opacity:1;translate:none}
+  .trend .k{background-size:100% .55em}
+}
+/* 店名が途中で折り返さないように */
+.trend header.top h1 .nw{white-space:nowrap}
+.trend .half h2,.trend .shop h2{word-break:keep-all}
+
+/* ---------- 店名を改行させない：入る幅に合わせて文字の大きさを決める ---------- */
+/* ページの見出し「稲垣商店 ／ 焼肉 アンドリュウ ~ &龍 ~」は1行に */
+.trend header.top{container-type:inline-size}
+.trend header.top h1{white-space:nowrap;font-size:min(4rem,calc(100cqi / 16.5))}
+.trend header.top h1 .t-only{display:inline}
+/* 上の2つの店：同じ大きさの枠、同じ大きさの店名 */
+.trend .split{grid-template-columns:1fr 1fr}
+.trend .half.b{margin-top:0}
+.trend .half{container-type:inline-size}
+.trend .half h2{white-space:nowrap;font-size:min(4.2rem,calc(100cqi / 11))}
+/* 各店舗の見出しも1行に */
+.trend .shop-head-txt{container-type:inline-size}
+.trend .shop h2{white-space:nowrap;font-size:min(3.6rem,calc((100cqi - 66px) / 11))}
+@media (max-width:720px){
+  .trend .half.a,.trend .half.b{margin:0}
+}
+/* スマホでは縦に並べ、2つの高さをそろえる */
+.trend .split{grid-auto-rows:1fr}
+@media (max-width:720px){.trend .split{grid-template-columns:1fr}}
