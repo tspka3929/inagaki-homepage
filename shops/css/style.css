@@ -127,3 +127,6 @@ a.thumb img{display:block;width:48px;height:36px;object-fit:cover;border-radius:
 a.thumb:hover img{opacity:.85}
 /* 縦横比をそのまま見せる見出し画像（切り抜かない） */
 .shop-head-img.free{aspect-ratio:auto;object-fit:contain;border:0}
+/* 写真の枠と、説明つきの写真を同じ幅でそろえる */
+.photos{align-items:start}
+.photos>*{min-width:0}
