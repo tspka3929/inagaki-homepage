@@ -22,8 +22,8 @@ const PRODUCTS = [
  {
   "cat": "野菜系",
   "name": "白菜キムチ（株売り）",
-  "price": "1600～",
-  "unit": "@1600/kg"
+  "price": "1,600円/kg",
+  "unit": ""
  },
  {
   "cat": "その他①",
@@ -214,8 +214,8 @@ const PRODUCTS = [
  {
   "cat": "肉系",
   "name": "国産牛 オトシ",
-  "price": "4320～",
-  "unit": "@4000/kg"
+  "price": "4,000円/kg",
+  "unit": "＋消費税"
  },
  {
   "cat": "肉系",
