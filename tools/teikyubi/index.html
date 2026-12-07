@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定休日のお知らせ作成</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --ink:#1c1a17; --sub:#6b645b; --line:#d9d2c6; --bg:#f6f2ea; --card:#fffdf8;
+  --accent:#b3261e; --ok:#1f7a3d;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif;line-height:1.6}
+header{padding:14px 18px;background:var(--ink);color:#fff;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+header h1{margin:0;font-size:18px}
+header .meta{font-size:12px;opacity:.75}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;padding:18px;max-width:1200px;margin:0 auto}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--sub);font-weight:600;letter-spacing:.04em}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+select,input[type=text],textarea{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%;resize:vertical}
+label.f{display:block;font-size:12px;color:var(--sub);margin:8px 0 3px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:11px 14px;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--ink);color:#fff;font-weight:600}
+button.think{background:#fff6dd;border-color:#c9a23a}
+button.small{padding:7px 10px;font-size:13px}
+.cal{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;user-select:none;-webkit-user-select:none}
+.cal th{font-size:12px;color:var(--sub);font-weight:600;padding:2px 0}
+.cal th:first-child,.cal td.sun .n{color:#c0392b}
+.cal th:last-child,.cal td.sat .n{color:#2457a6}
+.cal td{height:54px;padding:0}
+.cal .cell{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;touch-action:manipulation;font-size:17px}
+.cal .cell:active{transform:scale(.97)}
+.cal .cell.on{background:var(--ink);border-color:var(--ink)}
+.cal .cell.on .n{color:#fff!important}
+.cal .cell .tag{font-size:10px;color:#fff;display:none;margin-top:-2px}
+.cal .cell.on .tag{display:block}
+.hint{font-size:12.5px;color:var(--sub);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:30px}
+.chip{background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+.preview{display:flex;flex-direction:column;gap:10px;min-height:70vh}
+.pbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pbar .design{font-size:13px;color:var(--sub);flex:1;min-width:160px}
+.frame{flex:1;min-height:680px;border:1px solid var(--line);border-radius:10px;background:#e9e4d9;position:relative;overflow:hidden}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.frame .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--sub)}
+.result{margin-top:12px;padding:12px;border-radius:10px;font-size:14px;white-space:pre-wrap;display:none}
+.result.ok{display:block;background:#e7f4ea;border:1px solid #9ccfa8;color:#14502a}
+.result.ng{display:block;background:#fdeceb;border:1px solid #e6a29d;color:#7a1712}
+details summary{cursor:pointer;font-size:13px;color:var(--sub)}
+.dest{font-size:12.5px;color:var(--sub);word-break:break-all;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>定休日のお知らせ作成</h1>
+  <span class="meta" id="meta"></span>
+</header>
+
+<main>
+  <div>
+    <section class="card">
+      <h2>① 店舗と年月</h2>
+      <div class="row">
+        <select id="shop" aria-label="店舗"></select>
+        <select id="year" aria-label="年"></select>
+        <select id="month" aria-label="月"></select>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>② 定休日を選ぶ</h2>
+      <table class="cal" id="cal" aria-label="カレンダー"></table>
+      <p class="hint">タップ＝定休日にする　／　ダブルタップ＝取り消し</p>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>③ 追記・店舗情報</h2>
+      <label class="f" for="note">追記（枠で囲んで表示。空欄なら表示しません。最大3行）</label>
+      <textarea id="note" rows="2" placeholder="例）年末は、12/30まで営業"></textarea>
+      <details style="margin-top:10px">
+        <summary>店名・電話番号を変更する</summary>
+        <label class="f" for="name">店名</label><input type="text" id="name" style="width:100%">
+        <label class="f" for="tel">電話番号（空欄なら非表示）</label><input type="text" id="tel" style="width:100%">
+        <label class="f" for="telnote">電話番号の補足</label><input type="text" id="telnote" style="width:100%">
+      </details>
+    </section>
+  </div>
+
+  <div>
+    <section class="card preview">
+      <div class="pbar">
+        <span class="design" id="design">デザイン案 1</span>
+        <button class="small" id="back" disabled>← 前の案</button>
+        <button class="think" id="think">🔄 もう一度考えて</button>
+      </div>
+      <div class="frame" id="frame">
+        <div class="msg" id="msg">カレンダーで定休日を選ぶと、ここにプレビューが出ます。</div>
+      </div>
+      <div>
+        <button class="primary" id="publish" disabled>この内容で確定して配置（Git push）</button>
+        <a id="open" href="#" target="_blank" rel="noopener" style="font-size:13px;margin-left:10px;display:none">PDFを別タブで開く</a>
+        <p class="dest" id="dest"></p>
+        <div class="result" id="result"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const WD = ["日","月","火","水","木","金","土"];
+const state = { shops:{}, selected:new Set(), variant:0, noteDirty:false, ready:false, url:null, ctrl:null, timer:null };
+let last = { d:null, t:0 };
+
+function pad(n){ return String(n).padStart(2,"0"); }
+
+async function init(){
+  const cfg = await (await fetch("/api/config")).json();
+  state.shops = cfg.shops;
+  $("meta").textContent = `ブランチ: ${cfg.branch}` + (cfg.no_push ? "　［試運転: pushしません］" : "");
+  for (const [id, s] of Object.entries(cfg.shops)) {
+    const o = document.createElement("option"); o.value = id; o.textContent = s.label; $("shop").appendChild(o);
+  }
+  const now = new Date();
+  let y = now.getFullYear(), m = now.getMonth() + 2;       // 既定は「来月」
+  if (m > 12) { m -= 12; y += 1; }
+  for (let yy = now.getFullYear() - 1; yy <= now.getFullYear() + 2; yy++) {
+    const o = document.createElement("option"); o.value = yy; o.textContent = yy + "年"; $("year").appendChild(o);
+  }
+  for (let mm = 1; mm <= 12; mm++) {
+    const o = document.createElement("option"); o.value = mm; o.textContent = mm + "月"; $("month").appendChild(o);
+  }
+  $("year").value = y; $("month").value = m;
+  applyShop();
+  defaultNote();
+  renderCal();
+}
+
+function applyShop(){
+  const s = state.shops[$("shop").value];
+  $("name").value = s.name; $("tel").value = s.tel; $("telnote").value = s.tel_note || "";
+}
+function defaultNote(){
+  if (state.noteDirty) return;
+  $("note").value = (+$("month").value === 12) ? "年末は、12/30まで営業" : "";
+}
+function ym(){ return { y:+$("year").value, m:+$("month").value }; }
+
+function renderCal(){
+  const { y, m } = ym();
+  const first = new Date(y, m - 1, 1).getDay();
+  const last_ = new Date(y, m, 0).getDate();
+  const t = $("cal");
+  t.innerHTML = "";
+  const head = t.insertRow();
+  WD.forEach(w => { const th = document.createElement("th"); th.textContent = w; head.appendChild(th); });
+  let row = t.insertRow();
+  for (let i = 0; i < first; i++) row.insertCell();
+  for (let d = 1; d <= last_; d++) {
+    if (row.cells.length === 7) row = t.insertRow();
+    const dow = new Date(y, m - 1, d).getDay();
+    const td = row.insertCell();
+    td.className = dow === 0 ? "sun" : dow === 6 ? "sat" : "";
+    const b = document.createElement("div");
+    b.className = "cell" + (state.selected.has(d) ? " on" : "");
+    b.setAttribute("role", "button");
+    b.dataset.d = d;
+    b.innerHTML = '<span class="n"></span><span class="tag">休</span>';
+    b.firstChild.textContent = d;
+    b.addEventListener("click", () => tap(d));
+    td.appendChild(b);
+  }
+  renderChips();
+}
+
+function tap(d){
+  const now = Date.now();
+  const double = last.d === d && now - last.t < 380;
+  if (double) { state.selected.delete(d); last = { d:null, t:0 }; }
+  else { state.selected.add(d); last = { d, t:now }; }
+  const cell = document.querySelector(`.cell[data-d="${d}"]`);
+  cell.classList.toggle("on", state.selected.has(d));
+  renderChips();
+  schedulePreview();
+}
+
+function renderChips(){
+  const { y, m } = ym();
+  const c = $("chips"); c.innerHTML = "";
+  [...state.selected].sort((a,b)=>a-b).forEach(d => {
+    const s = document.createElement("span"); s.className = "chip";
+    s.textContent = `${d}日（${WD[new Date(y, m-1, d).getDay()]}）`; c.appendChild(s);
+  });
+  if (!state.selected.size) { c.textContent = "まだ選ばれていません"; c.style.color = "var(--sub)"; c.style.fontSize = "13px"; }
+  else { c.style.color = ""; c.style.fontSize = ""; }
+}
+
+function payload(){
+  const { y, m } = ym();
+  return { shop:$("shop").value, year:y, month:m, days:[...state.selected], variant:state.variant,
+           note:$("note").value, name:$("name").value, tel:$("tel").value, tel_note:$("telnote").value };
+}
+
+function showMsg(text){
+  const f = $("frame"); const old = f.querySelector("iframe"); if (old) old.remove();
+  $("msg").style.display = "flex"; $("msg").textContent = text;
+}
+
+function schedulePreview(){
+  state.ready = false; $("publish").disabled = true;
+  clearTimeout(state.timer);
+  state.timer = setTimeout(preview, 350);
+  updateDest();
+}
+
+async function preview(){
+  if (!state.selected.size) { showMsg("カレンダーで定休日を選ぶと、ここにプレビューが出ます。"); $("open").style.display = "none"; return; }
+  if (state.ctrl) state.ctrl.abort();
+  state.ctrl = new AbortController();
+  $("design").textContent = "作成中…";
+  try {
+    const r = await fetch("/api/preview", { method:"POST", headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify(payload()), signal:state.ctrl.signal });
+    if (!r.ok) { const e = await r.json().catch(()=>({})); throw new Error(e.error || ("HTTP " + r.status)); }
+    const info = JSON.parse(decodeURIComponent(r.headers.get("X-Design") || "{}"));
+    const blob = await r.blob();
+    if (state.url) URL.revokeObjectURL(state.url);
+    state.url = URL.createObjectURL(blob);
+    const f = $("frame"); const old = f.querySelector("iframe"); if (old) old.remove();
+    $("msg").style.display = "none";
+    const ifr = document.createElement("iframe");
+    ifr.title = "定休日PDFプレビュー";
+    ifr.src = state.url + "#toolbar=0&navpanes=0&view=Fit";
+    f.appendChild(ifr);
+    $("open").href = state.url; $("open").style.display = "inline";
+    $("design").textContent = `デザイン案 ${state.variant + 1}　${info.motif || ""}／${info.layout || ""}`;
+    $("back").disabled = state.variant === 0;
+    state.ready = true; $("publish").disabled = false;
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    showMsg("プレビューを作れませんでした: " + e.message);
+    $("design").textContent = "エラー";
+  }
+}
+
+function updateDest(){
+  const s = state.shops[$("shop").value]; const { y, m } = ym();
+  $("dest").textContent = `配置先: ${s.dir}/${y}-${pad(m)}.pdf`;
+}
+
+async function doPublish(){
+  const s = state.shops[$("shop").value]; const { y, m } = ym();
+  const days = [...state.selected].sort((a,b)=>a-b).join("、");
+  const ok = confirm(`${s.label} ${y}年${m}月の定休日PDFを確定します。\n\n定休日: ${days}日\n配置先: ${s.dir}/${y}-${pad(m)}.pdf\n\nGitにコミットして GitHub に push します。よろしいですか？`);
+  if (!ok) return;
+  const res = $("result"); res.className = "result"; res.textContent = "";
+  $("publish").disabled = true; $("publish").textContent = "配置中…";
+  try {
+    const r = await fetch("/api/publish", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(payload()) });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
+    res.className = "result ok";
+    res.textContent = `配置しました: ${j.file}\nブランチ: ${j.branch}\n` + j.log.join("\n");
+  } catch (e) {
+    res.className = "result ng"; res.textContent = "うまくいきませんでした。\n" + e.message;
+  } finally {
+    $("publish").textContent = "この内容で確定して配置（Git push）"; $("publish").disabled = !state.ready;
+  }
+}
+
+function resetForNewMonth(){
+  state.selected.clear(); state.variant = 0; last = { d:null, t:0 };
+  defaultNote(); renderCal(); updateDest(); schedulePreview();
+  showMsg("カレンダーで定休日を選ぶと、ここにプレビューが出ます。");
+  $("open").style.display = "none"; $("design").textContent = "デザイン案 1";
+}
+
+$("year").addEventListener("change", resetForNewMonth);
+$("month").addEventListener("change", resetForNewMonth);
+$("shop").addEventListener("change", () => { applyShop(); updateDest(); schedulePreview(); });
+$("note").addEventListener("input", () => { state.noteDirty = true; schedulePreview(); });
+["name","tel","telnote"].forEach(id => $(id).addEventListener("input", schedulePreview));
+$("think").addEventListener("click", () => { state.variant += 1; $("back").disabled = false; schedulePreview(); });
+$("back").addEventListener("click", () => { if (state.variant > 0) { state.variant -= 1; schedulePreview(); } });
+$("publish").addEventListener("click", doPublish);
+
+init().then(updateDest).catch(e => showMsg("起動に失敗しました: " + e.message));
+</script>
+</body>
+</html>
