@@ -130,3 +130,10 @@ a.thumb:hover img{opacity:.85}
 /* 写真の枠と、説明つきの写真を同じ幅でそろえる */
 .photos{align-items:start}
 .photos>*{min-width:0}
+/* 定休日の横の「今月の定休日」「来月の定休日」（PDFへのリンク） */
+.hol{display:inline-flex;flex-wrap:wrap;gap:6px 8px;margin-left:12px;vertical-align:middle}
+.hol:empty{display:none}
+.hol-link{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;font-size:13px;font-weight:500;line-height:1.7;color:var(--red);border:1px solid currentColor;border-radius:999px;text-decoration:none;transition:background .2s,color .2s}
+.hol-link:hover{background:var(--red);color:#fff}
+.hol-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:720px){.hol{display:flex;margin:6px 0 0}.hol:empty{display:none}}

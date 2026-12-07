@@ -106,3 +106,41 @@ if (toggleMapBtn && inabMapBox) {
   // 写真以外（背景・×ボタン）のクリックで閉じる
   dlg.addEventListener('click', (e) => { if (e.target !== img) dlg.close(); });
 })();
+
+// 定休日の横に「今月の定休日」「来月の定休日」のリンクを表示
+// teikyubi/（店ごとのフォルダ）/YYYY-MM.pdf がある月だけ表示する（PDFは tools/teikyubi のツールで作成・配置）
+(function () {
+  const boxes = document.querySelectorAll('[data-hol]');
+  if (!boxes.length || !window.fetch) return;
+  // 日本時間での今月・来月
+  const p = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric' })
+    .formatToParts(new Date());
+  const y = Number(p.find((x) => x.type === 'year').value);
+  const m = Number(p.find((x) => x.type === 'month').value);
+  const months = [
+    { label: '今月の定休日', y: y, m: m },
+    { label: '来月の定休日', y: m === 12 ? y + 1 : y, m: m === 12 ? 1 : m + 1 },
+  ];
+  boxes.forEach((box) => {
+    const base = box.dataset.hol;
+    const checks = months.map((mo) => {
+      const file = mo.y + '-' + String(mo.m).padStart(2, '0') + '.pdf';
+      const url = base + encodeURIComponent(file);
+      return fetch(url, { method: 'HEAD', cache: 'no-cache' })
+        .then((r) => (r.ok ? { mo: mo, url: url } : null))
+        .catch(() => null);
+    });
+    Promise.all(checks).then((found) => {
+      found.forEach((f) => {
+        if (!f) return;
+        const a = document.createElement('a');
+        a.className = 'hol-link';
+        a.href = f.url; a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
+        a.appendChild(document.createTextNode(f.mo.label + '（' + f.mo.m + '月）'));
+        a.setAttribute('aria-label', f.mo.label + '（' + f.mo.y + '年' + f.mo.m + '月・PDF）');
+        box.appendChild(a);
+      });
+    });
+  });
+})();
