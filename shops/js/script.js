@@ -80,35 +80,47 @@ if (toggleMapBtn && inabMapBox) {
   select(0);
 })();
 
-// 写真のクリックで拡大表示
+// 写真のクリックで拡大表示（定休日のお知らせも、この重ね表示を使う）
+// openLightbox(画像のURL, 説明, 代わりの文字, PDFのURL) … PDFのURLがあれば「PDFで開く」を表示
+let openLightbox = null;
 (function () {
-  const links = document.querySelectorAll('a.zoom');
-  if (!links.length || typeof HTMLDialogElement === 'undefined') return;
+  if (typeof HTMLDialogElement === 'undefined') return;
   const dlg = document.createElement('dialog');
   dlg.className = 'lightbox';
-  dlg.innerHTML = '<button type="button" class="lb-close" aria-label="閉じる">×</button><img alt=""><p class="lb-cap"></p>';
+  dlg.innerHTML = '<button type="button" class="lb-close" aria-label="閉じる">×</button><img alt=""><p class="lb-cap"></p>' +
+    '<p class="lb-more" hidden><a class="lb-pdf" target="_blank" rel="noopener">PDFで開く</a></p>';
   document.body.appendChild(dlg);
   const img = dlg.querySelector('img');
   const cap = dlg.querySelector('.lb-cap');
-  links.forEach((a) => {
+  const more = dlg.querySelector('.lb-more');
+  const pdf = dlg.querySelector('.lb-pdf');
+  openLightbox = function (src, caption, alt, pdfUrl) {
+    img.src = src;
+    cap.textContent = caption || '';
+    img.alt = alt || caption || '';
+    more.hidden = !pdfUrl;
+    if (pdfUrl) pdf.href = pdfUrl; else pdf.removeAttribute('href');
+    dlg.classList.toggle('doc', !!pdfUrl);
+    dlg.showModal();
+  };
+  document.querySelectorAll('a.zoom').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
       const t = a.querySelector('img');
-      img.src = a.getAttribute('href');
-      img.alt = t ? t.alt : '';
       const fig = a.closest('figure');
       const fc = fig ? fig.querySelector('figcaption') : null;
-      cap.textContent = a.dataset.caption || (fc ? fc.textContent : '');
-      if (!img.alt) img.alt = cap.textContent;
-      dlg.showModal();
+      openLightbox(a.getAttribute('href'), a.dataset.caption || (fc ? fc.textContent : ''), t ? t.alt : '');
     });
   });
-  // 写真以外（背景・×ボタン）のクリックで閉じる
-  dlg.addEventListener('click', (e) => { if (e.target !== img) dlg.close(); });
+  // 写真と「PDFで開く」以外（背景・×ボタン）のクリックで閉じる
+  dlg.addEventListener('click', (e) => { if (e.target !== img && e.target !== pdf) dlg.close(); });
+  pdf.addEventListener('click', () => dlg.close());
 })();
 
 // 定休日の横に「今月の定休日」「来月の定休日」のリンクを表示
-// teikyubi/（店ごとのフォルダ）/YYYY-MM.pdf がある月だけ表示する（PDFは tools/teikyubi のツールで作成・配置）
+// teikyubi/（店ごとのフォルダ）/YYYY-MM.pdf がある月だけ表示する
+// （PDFと表示用の画像 YYYY-MM.png は、定休日のお知らせ作成画面 inagaki-teikyubi で作成・配置）
+// 画像があれば、押したときに写真と同じように重ねて表示する。画像がなければPDFを開く。
 (function () {
   const boxes = document.querySelectorAll('[data-hol]');
   if (!boxes.length || !window.fetch) return;
@@ -124,11 +136,11 @@ if (toggleMapBtn && inabMapBox) {
   boxes.forEach((box) => {
     const base = box.dataset.hol;
     const checks = months.map((mo) => {
-      const file = mo.y + '-' + String(mo.m).padStart(2, '0') + '.pdf';
-      const url = base + encodeURIComponent(file);
-      return fetch(url, { method: 'HEAD', cache: 'no-cache' })
-        .then((r) => (r.ok ? { mo: mo, url: url } : null))
-        .catch(() => null);
+      const name = mo.y + '-' + String(mo.m).padStart(2, '0');
+      const url = base + name + '.pdf';
+      const img = base + name + '.png';
+      const head = (u) => fetch(u, { method: 'HEAD', cache: 'no-cache' }).then((r) => r.ok).catch(() => false);
+      return head(url).then((ok) => (ok ? head(img).then((hasImg) => ({ mo: mo, url: url, img: hasImg ? img : '' })) : null));
     });
     Promise.all(checks).then((found) => {
       found.forEach((f) => {
@@ -138,7 +150,18 @@ if (toggleMapBtn && inabMapBox) {
         a.href = f.url; a.target = '_blank'; a.rel = 'noopener';
         a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
         a.appendChild(document.createTextNode(f.mo.label + '（' + f.mo.m + '月）'));
-        a.setAttribute('aria-label', f.mo.label + '（' + f.mo.y + '年' + f.mo.m + '月・PDF）');
+        a.setAttribute('aria-label', f.mo.label + '（' + f.mo.y + '年' + f.mo.m + '月）');
+        if (f.img) {
+          a.addEventListener('click', (e) => {
+            if (!openLightbox) return; // 重ね表示が使えないブラウザでは、そのままPDFを開く
+            e.preventDefault();
+            const title = box.closest('.shop, section');
+            const h = title ? title.querySelector('h2, h3') : null;
+            const shopName = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+            openLightbox(f.img + '?v=' + Date.now(), f.mo.y + '年' + f.mo.m + '月の定休日',
+              (shopName ? shopName + ' ' : '') + f.mo.y + '年' + f.mo.m + '月 定休日のお知らせ', f.url);
+          });
+        }
         box.appendChild(a);
       });
     });
