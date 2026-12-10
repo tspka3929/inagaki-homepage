@@ -10,6 +10,15 @@ function toggleTel() {
 f.addEventListener("change", toggleTel);
 toggleTel();
 
+// 電話可能な曜日：「いつでも」を選んだら、ほかの曜日は外す（ほかの曜日を選んだら「いつでも」を外す）
+f.addEventListener("change", function (e) {
+  var t = e.target;
+  if (t.name !== "曜日" || !t.checked) return;
+  f.querySelectorAll("input[name='曜日']").forEach(function (c) {
+    if (c !== t && (t.value === "いつでも" || c.value === "いつでも")) c.checked = false;
+  });
+});
+
 f.addEventListener("submit", function (e) {
   e.preventDefault();
   var d = new FormData(f), data = {};

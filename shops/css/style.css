@@ -150,3 +150,4 @@ a.thumb:hover img{opacity:.85}
 .hol-link:hover{background:var(--red);color:#fff}
 .hol-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:720px){.hol{display:flex;margin:6px 0 0}.hol:empty{display:none}}
+.prod-note{margin:6px 0 14px;font-size:13px;line-height:1.7;color:var(--mute)}
