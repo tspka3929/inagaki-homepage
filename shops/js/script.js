@@ -82,19 +82,24 @@ if (toggleMapBtn && inabMapBox) {
 
 // 写真のクリックで拡大表示（定休日のお知らせも、この重ね表示を使う）
 // openLightbox(画像のURL, 説明, 代わりの文字, PDFのURL) … PDFのURLがあれば「PDFで開く」を表示
+// openVideo(動画のURL, 説明, 最初に見せる画像) … 動画を重ねて再生（data-video の付いたリンク）
 let openLightbox = null;
+let openVideo = null;
 (function () {
   if (typeof HTMLDialogElement === 'undefined') return;
   const dlg = document.createElement('dialog');
   dlg.className = 'lightbox';
-  dlg.innerHTML = '<button type="button" class="lb-close" aria-label="閉じる">×</button><img alt=""><p class="lb-cap"></p>' +
+  dlg.innerHTML = '<button type="button" class="lb-close" aria-label="閉じる">×</button><img alt=""><video controls playsinline muted preload="none" hidden></video><p class="lb-cap"></p>' +
     '<p class="lb-more" hidden><a class="lb-pdf" target="_blank" rel="noopener">PDFで開く</a></p>';
   document.body.appendChild(dlg);
   const img = dlg.querySelector('img');
   const cap = dlg.querySelector('.lb-cap');
   const more = dlg.querySelector('.lb-more');
   const pdf = dlg.querySelector('.lb-pdf');
+  const video = dlg.querySelector('video');
+  const stopVideo = () => { video.pause(); video.removeAttribute('src'); video.load(); };
   openLightbox = function (src, caption, alt, pdfUrl) {
+    stopVideo(); video.hidden = true; img.hidden = false;
     img.src = src;
     cap.textContent = caption || '';
     img.alt = alt || caption || '';
@@ -103,6 +108,25 @@ let openLightbox = null;
     dlg.classList.toggle('doc', !!pdfUrl);
     dlg.showModal();
   };
+  openVideo = function (src, caption, poster) {
+    img.hidden = true; img.removeAttribute('src');
+    cap.textContent = caption || '';
+    more.hidden = true; dlg.classList.remove('doc');
+    video.hidden = false;
+    if (poster) video.poster = poster; else video.removeAttribute('poster');
+    video.src = src;
+    dlg.showModal();
+    const p = video.play(); // 押した直後なので、そのまま再生できる（音声なし）
+    if (p && p.catch) p.catch(() => {}); // 再生できなければ ▶ を押してもらう
+  };
+  dlg.addEventListener('close', stopVideo);
+  document.querySelectorAll('a[data-video]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const t = a.querySelector('img');
+      openVideo(a.getAttribute('href'), a.dataset.caption || '', t ? t.currentSrc || t.src : '');
+    });
+  });
   document.querySelectorAll('a.zoom').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
@@ -113,7 +137,7 @@ let openLightbox = null;
     });
   });
   // 写真と「PDFで開く」以外（背景・×ボタン）のクリックで閉じる
-  dlg.addEventListener('click', (e) => { if (e.target !== img && e.target !== pdf) dlg.close(); });
+  dlg.addEventListener('click', (e) => { if (e.target !== img && e.target !== pdf && e.target !== video) dlg.close(); });
   pdf.addEventListener('click', () => dlg.close());
 })();
 
