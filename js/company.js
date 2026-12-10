@@ -1,5 +1,6 @@
-// ★受信用メールアドレスを設定してください（FormSubmit経由で届きます）
-var MAIL_TO = "info@example.com";
+// 受信用メールアドレス（FormSubmit経由で届きます）※仮の宛先
+// 最初の送信で、このアドレスにFormSubmitから確認メールが届くので、有効化してください
+var MAIL_TO = "tspka3929@gmail.com";
 
 var f = document.getElementById("f");
 var note = document.getElementById("note");
