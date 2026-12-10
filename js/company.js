@@ -4,9 +4,14 @@ var MAIL_TO = "tspka3929@gmail.com";
 
 var f = document.getElementById("f");
 var note = document.getElementById("note");
+// 電話連絡「可」のときは、電話番号と電話可能な曜日（1つ以上）を必須にする
 function toggleTel() {
   var ok = f.querySelector("input[name='電話連絡']:checked").value === "可";
   document.getElementById("telbox").style.display = ok ? "block" : "none";
+  f.querySelector("input[name='電話番号']").required = ok;
+  var days = f.querySelectorAll("input[name='曜日']");
+  var any = f.querySelector("input[name='曜日']:checked");
+  days[0].setCustomValidity(ok && !any ? "電話可能な曜日を1つ以上選んでください。" : "");
 }
 f.addEventListener("change", toggleTel);
 toggleTel();
