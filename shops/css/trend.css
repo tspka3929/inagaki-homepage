@@ -29,9 +29,12 @@
 .trend .half:focus-visible{outline:3px solid var(--brass);outline-offset:4px}
 
 /* ひとことは手書き風の文字で */
-.trend .intro{font-family:var(--hand);font-weight:600;font-size:clamp(1.1rem,2.2vw,1.3rem);line-height:2.1}
+.trend .intro{font-weight:500;font-size:clamp(1.1rem,2.2vw,1.3rem);line-height:2.1}
 
 /* ---------- 各店舗 ---------- */
+/* 見出しは極太ゴシック、本文・タブは本文の文字にそろえる（手書き風は「または」「こちらが確実」の飾りだけ） */
+.trend h3{font-family:var(--dela);font-weight:400;letter-spacing:.04em}
+.trend .tab{font-family:inherit;font-weight:500}
 .trend .shop h2{font-family:var(--dela);font-weight:400;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.2}
 .trend .tit-ic{border:0;background:var(--panel);border-radius:58% 42% 55% 45%/48% 58% 42% 52%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .trend .shop-head:hover .tit-ic{transform:rotate(-10deg) scale(1.06)}
@@ -49,9 +52,9 @@
 .trend .photos>:nth-child(even){transform:translateY(12px) rotate(1.3deg)}
 .trend .photos>:nth-child(3n){transform:rotate(-.6deg)}
 .trend .pic img{border:0;border-radius:3px}
-.trend .pic figcaption{margin-top:6px;font-family:var(--hand);font-weight:600;font-size:15px;color:#3a3a3a}
+.trend .pic figcaption{margin-top:6px;font-weight:500;font-size:15px;color:#3a3a3a}
 .trend .pic:hover{transform:rotate(0) scale(1.04);box-shadow:0 20px 34px -16px rgba(0,0,0,.5);z-index:1;position:relative}
-.trend .photos>.ph{border:0;color:#8a8a8a;font-family:var(--hand);font-weight:600}
+.trend .photos>.ph{border:0;color:#8a8a8a;font-weight:500}
 
 /* 商品一覧のタブ：押せる形に */
 .trend .tab-list{flex-wrap:wrap;gap:8px;border-bottom:0;margin-bottom:6px}
