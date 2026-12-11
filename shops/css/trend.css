@@ -79,6 +79,11 @@
 .trend .way .big{font-family:var(--dela);font-weight:400;font-size:clamp(1.5rem,3.4vw,1.9rem)}
 .trend .badge{font-family:var(--hand);font-weight:600;border-radius:4px;transform:rotate(-4deg);display:inline-block}
 .trend .or{font-family:var(--hand);font-weight:600}
+.trend .oform-open{border-radius:999px;font-weight:500}
+@media (min-width:641px){.trend .of-dlg{border-radius:20px}}
+.trend .of-btns button{border-radius:999px}
+.trend .of-table{border-radius:14px}
+.trend .of-sum,.trend .of-cust,.trend .of-confirm{border-radius:16px}
 
 /* アルバイト募集：テープで貼ったメモ風 */
 .trend .job{position:relative;border:0;background:color-mix(in srgb,var(--panel) 70%,var(--bg));border-radius:6px 20px 8px 16px;box-shadow:0 16px 30px -20px rgba(0,0,0,.5);transform:rotate(-.8deg);margin-top:48px}

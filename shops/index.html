@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&family=Dela+Gothic+One&family=Klee+One:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=14">
 <!-- デザイン切替（いつもの／今風（試作））: 今風は html に class="trend" が付いたときだけ効く -->
 <link rel="stylesheet" href="../css/switch.css?v=1">
-<link rel="stylesheet" href="css/trend.css?v=3">
+<link rel="stylesheet" href="css/trend.css?v=6">
 <script>try{if(localStorage.getItem("inagaki-design")==="trend")document.documentElement.classList.add("trend")}catch(e){}</script>
 </head>
 <body>
@@ -85,6 +85,38 @@
 <div class="or">または</div>
 <div class="way sure"><h4>② ショートメール<span class="badge">こちらが確実</span></h4><a class="big" href="sms:09063962498">090-6396-2498</a><p>携帯電話のショートメールでお送りください。<br>受信後に返信します。</p></div>
 </div>
+<div class="or or-wide">または</div>
+<div class="way oform" id="orderform">
+<h4>③ 入力フォームで受付</h4>
+<p>商品と数量を選んで、そのまま送信できます。<br>受信後に、お電話またはメールでご連絡します。</p>
+<button type="button" class="oform-open" id="of-open" aria-haspopup="dialog">入力フォームを開く</button>
+</div>
+<dialog class="of-dlg" id="of-dlg" aria-labelledby="of-dlg-h">
+<div class="of-dlg-head"><h4 id="of-dlg-h">ご予約・お取り寄せ<span class="of-sub">　入力フォーム</span></h4><button type="button" class="of-x" aria-label="入力フォームを閉じる">×<span>閉じる</span></button></div>
+<form id="of">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<p class="oform-lead">ご希望の商品に数量を入力し、お客様情報とあわせて送信してください。受信後に、お電話またはメールでご連絡します。</p>
+<div class="of-table"><table><thead><tr><th>商品名</th><th>金額</th><th>数量</th><th>備考</th></tr></thead><tbody id="of-body"></tbody></table></div>
+<p class="of-hint">※「円/kg」の商品は重さで金額が決まります。数量は 0 か 1 で選び、備考におおよその重さ（例：約1.5kg）をご記入ください。</p>
+<p class="of-warn">※ 時期や入荷状況により、ご期待に添えない場合や、ご用意できない場合がございます。あらかじめご了承ください。</p>
+<div class="of-sum" id="of-sum" aria-live="polite"></div>
+<fieldset class="of-cust"><legend>お客様情報</legend>
+<label>お名前<span class="req">必須</span><input type="text" name="お名前" autocomplete="name" required></label>
+<label>電話番号<span class="req">必須</span><input type="tel" name="電話番号" autocomplete="tel" placeholder="例：090-0000-0000" required></label>
+<label>配送先住所<span class="req">必須</span><input type="text" name="配送先住所" autocomplete="street-address" placeholder="〒・都道府県から" required></label>
+<label>メールアドレス<span class="opt">任意</span><input type="email" name="email" autocomplete="email"></label>
+<label>その他（備考）<span class="opt">任意</span><textarea name="その他" rows="3" maxlength="500" placeholder="お届け希望日時、受け取り方法など"></textarea></label>
+</fieldset>
+<div class="of-btns"><button type="button" class="of-clear">クリア</button><button type="submit" class="of-send">送信する</button></div>
+<p id="of-note" class="of-note" role="status"></p>
+<dialog class="of-confirm" id="of-confirm" aria-labelledby="of-confirm-h">
+<h4 id="of-confirm-h">送信内容のご確認</h4>
+<p class="of-confirm-lead">以下の内容で送信します。商品やお客様情報に誤りがないか、ご確認ください。</p>
+<div class="of-confirm-body"></div>
+<div class="of-btns"><button type="button" class="of-back">修正する</button><button type="button" class="of-go">この内容で送信する</button></div>
+</dialog>
+</form>
+</dialog>
 <p class="ordernote">休業日（水曜日）に届いたメールは、翌営業日にご返信します。</p>
 <div class="bank"><strong>お振込先</strong>
 <dl class="facts">
@@ -167,6 +199,7 @@
 
 <script src="js/products.js" defer></script>
 <script src="js/product-photos.js" defer></script>
+<script src="js/order.js?v=6" defer></script>
 <script src="js/script.js?v=6" defer></script>
 <script src="../js/trend.js?v=1" defer></script>
 </body>
