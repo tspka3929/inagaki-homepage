@@ -192,7 +192,7 @@ html:has(.of-dlg[open]){overflow:hidden}
 .of-sum .of-r{white-space:nowrap;font-variant-numeric:tabular-nums}
 .of-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:8px;font-weight:700}
 .of-total b{font-size:20px;font-variant-numeric:tabular-nums}
-.of-aside{margin-top:6px!important;font-size:12px;line-height:1.6;color:var(--mute)}
+.of-aside,.of-alert{margin-top:10px!important;padding:10px 12px;border:2px solid var(--red);border-radius:4px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--fg);font-size:14px;font-weight:700;line-height:1.7}
 .of-cust{margin:16px 0 0;border:1px solid var(--line);padding:10px 16px 16px;display:grid;gap:10px}
 .of-cust legend{font-weight:700;padding:0 6px}
 .of-cust label{display:block;font-size:14px;font-weight:700}.of-cust label input{display:block;margin-top:4px;font-weight:400}
@@ -222,3 +222,4 @@ html:has(.of-dlg[open]){overflow:hidden}
 .of-back{background:transparent;color:var(--fg);border:1px solid var(--line)}
 .of-go{background:var(--red);color:#fff;border:1px solid var(--red)}
 @media (max-width:640px){.of-confirm{padding:16px}.of-confirm dl{grid-template-columns:1fr;gap:0}.of-confirm dd{margin-bottom:8px}}
+.of-cust .of-alert{margin:0!important}

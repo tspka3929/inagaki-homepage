@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&family=Dela+Gothic+One&family=Klee+One:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=16">
 <!-- デザイン切替（いつもの／今風（試作））: 今風は html に class="trend" が付いたときだけ効く -->
 <link rel="stylesheet" href="../css/switch.css?v=1">
 <link rel="stylesheet" href="css/trend.css?v=6">
@@ -101,6 +101,7 @@
 <p class="of-warn">※ 時期や入荷状況により、ご期待に添えない場合や、ご用意できない場合がございます。あらかじめご了承ください。</p>
 <div class="of-sum" id="of-sum" aria-live="polite"></div>
 <fieldset class="of-cust"><legend>お客様情報</legend>
+<p class="of-alert of-cust-alert">※ お客様情報に不備があり、折り返しのご連絡が取れない場合は、ご注文を破棄させていただきます。お名前・電話番号・配送先住所は、お間違いのないようご入力ください。</p>
 <label>お名前<span class="req">必須</span><input type="text" name="お名前" autocomplete="name" required></label>
 <label>電話番号<span class="req">必須</span><input type="tel" name="電話番号" autocomplete="tel" placeholder="例：090-0000-0000" required></label>
 <label>配送先住所<span class="req">必須</span><input type="text" name="配送先住所" autocomplete="street-address" placeholder="〒・都道府県から" required></label>
@@ -199,7 +200,7 @@
 
 <script src="js/products.js" defer></script>
 <script src="js/product-photos.js" defer></script>
-<script src="js/order.js?v=6" defer></script>
+<script src="js/order.js?v=8" defer></script>
 <script src="js/script.js?v=6" defer></script>
 <script src="../js/trend.js?v=1" defer></script>
 </body>

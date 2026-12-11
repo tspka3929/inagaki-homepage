@@ -81,7 +81,7 @@
     h.textContent = '選択中の商品（' + picked.length + '点）';
     sum.appendChild(h);
     const ul = document.createElement('ul');
-    let total = 0, other = false;
+    let total = 0;
     picked.forEach((r) => {
       const n = count(r);
       const li = document.createElement('li');
@@ -89,7 +89,7 @@
       a.textContent = r.p.name + (r.kg ? '' : '　× ' + n);
       const b = document.createElement('span'); b.className = 'of-r';
       if (typeof r.p.price === 'number') { total += r.p.price * n; b.textContent = yen(r.p.price * n); }
-      else { other = true; b.textContent = r.kg ? '重さにより決定' : 'お問い合わせ'; }
+      else { b.textContent = r.kg ? '重さにより決定' : 'お問い合わせ'; }
       li.append(a, b);
       if (r.memo.value.trim()) { const m = document.createElement('small'); m.textContent = '備考：' + r.memo.value.trim(); li.appendChild(m); }
       ul.appendChild(li);
@@ -99,11 +99,10 @@
     t.innerHTML = '<span>合計金額（目安）</span><b></b>';
     t.querySelector('b').textContent = yen(total);
     sum.appendChild(t);
-    if (other) {
-      const s = document.createElement('p'); s.className = 'of-aside';
-      s.textContent = '※ 重さで金額が決まる商品・お問い合わせの商品は、合計に含まれていません。金額は折り返しのご連絡でお伝えします。';
-      sum.appendChild(s);
-    }
+    // 大事な注意：送料は常に合計に含まれないので、商品を選んでいる間はいつも表示する
+    const s = document.createElement('p'); s.className = 'of-aside';
+    s.textContent = '※ 重さで金額が決まる商品・お問い合わせの商品、および、送料は、合計に含まれていません。金額は折り返しのご連絡でお伝えします。';
+    sum.appendChild(s);
   }
 
   body.addEventListener('input', update);
@@ -167,7 +166,7 @@
       '電話番号': f.get('電話番号'),
       '配送先住所': f.get('配送先住所'),
       'ご注文内容': lines.join('\n'),
-      '合計金額（目安）': yen(total) + (picked.some((r) => typeof r.p.price !== 'number') ? '（重さで決まる商品・お問い合わせの商品は含まず）' : '')
+      '合計金額（目安）': yen(total) + (picked.some((r) => typeof r.p.price !== 'number') ? '（重さで決まる商品・お問い合わせの商品、送料は含まず）' : '（送料は含まず）')
     };
     const mail = String(f.get('email') || '').trim();
     data['メールアドレス'] = mail || '（なし）';
@@ -181,6 +180,7 @@
     sec('選択した商品（' + picked.length + '点）');
     dlgBody.appendChild(sum.querySelector('ul').cloneNode(true));
     dlgBody.appendChild(sum.querySelector('.of-total').cloneNode(true));
+    dlgBody.appendChild(sum.querySelector('.of-aside').cloneNode(true));
     sec('お客様情報');
     const dl = document.createElement('dl');
     ['お名前', '電話番号', '配送先住所', 'メールアドレス', 'その他（備考）'].forEach((k) => {
@@ -189,6 +189,7 @@
       dl.append(dt, dd);
     });
     dlgBody.appendChild(dl);
+    dlgBody.appendChild(form.querySelector('.of-cust-alert').cloneNode(true));
     dlg.showModal();
     dlg.querySelector('.of-back').focus();
   });
