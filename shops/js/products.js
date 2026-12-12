@@ -232,7 +232,7 @@ const PRODUCTS = [
  {
   "cat": "肉系",
   "name": "国産牛 ホホ",
-  "price": "1,700円～/kg",
+  "price": "2,600円～/kg",
   "unit": "＋消費税"
  },
  {
