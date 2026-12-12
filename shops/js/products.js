@@ -106,7 +106,7 @@ const PRODUCTS = [
  {
   "cat": "野菜系",
   "name": "ザーサイキムチ",
-  "price": null,
+  "price": 350,
   "unit": ""
  },
  {
@@ -119,6 +119,12 @@ const PRODUCTS = [
   "cat": "その他①",
   "name": "タコキムチ",
   "price": 600,
+  "unit": ""
+ },
+ {
+  "cat": "その他①",
+  "name": "たらこキムチ",
+  "price": 550,
   "unit": ""
  },
  {
@@ -148,7 +154,7 @@ const PRODUCTS = [
  {
   "cat": "その他①",
   "name": "もずくキムチ",
-  "price": null,
+  "price": 440,
   "unit": ""
  },
  {
@@ -202,19 +208,19 @@ const PRODUCTS = [
  {
   "cat": "肉系",
   "name": "国産牛 牛テール",
-  "price": null,
-  "unit": ""
+  "price": "1,700円～/kg",
+  "unit": "＋消費税"
  },
  {
   "cat": "肉系",
   "name": "国産牛 上小肉",
-  "price": null,
-  "unit": ""
+  "price": "4,000円～/kg",
+  "unit": "＋消費税"
  },
  {
   "cat": "肉系",
   "name": "国産牛 オトシ",
-  "price": "4,000円/kg",
+  "price": "4,000円～/kg",
   "unit": "＋消費税"
  },
  {
@@ -226,14 +232,14 @@ const PRODUCTS = [
  {
   "cat": "肉系",
   "name": "国産牛 ホホ",
-  "price": null,
-  "unit": ""
+  "price": "1,700円～/kg",
+  "unit": "＋消費税"
  },
  {
   "cat": "肉系",
   "name": "国産牛 アキレス",
-  "price": null,
-  "unit": ""
+  "price": "1,200円～/kg",
+  "unit": "＋消費税"
  },
  {
   "cat": "肉系",
