@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&family=Dela+Gothic+One&family=Klee+One:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=18">
 <!-- デザイン切替（いつもの／今風（試作））: 今風は html に class="trend" が付いたときだけ効く -->
 <link rel="stylesheet" href="../css/switch.css?v=1">
 <link rel="stylesheet" href="css/trend.css?v=6">
@@ -56,7 +56,7 @@
 </div>
 <dl class="facts">
 <dt>場所</dt><dd>横浜南部市場 食の専門店街<br>横浜市金沢区鳥浜町1-1</dd>
-<dt>営業時間</dt><dd>7:00〜17:00</dd>
+<dt>営業時間</dt><dd>7:00〜17:00<span class="today-status" data-today="inagaki-shoten" hidden></span></dd>
 <dt>定休日</dt><dd>水曜日<!-- 今月・来月の定休日PDF（teikyubi/inagaki-shoten/YYYY-MM.pdf：定休日のお知らせ作成画面 inagaki-teikyubi で作成）があればリンクを表示 --><span class="hol" data-hol="teikyubi/inagaki-shoten/"></span></dd>
 <dt>電話</dt><dd><a href="tel:09063962498">090-6396-2498</a></dd>
 <dt>ご予約</dt><dd>予約注文・お取り寄せを承ります。<br><a href="#order">ご注文方法・お支払いについて</a></dd>
@@ -103,12 +103,16 @@
 <p class="of-warn">※ 時期や入荷状況により、ご期待に添えない場合や、ご用意できない場合がございます。あらかじめご了承ください。</p>
 <div class="of-sum" id="of-sum" aria-live="polite"></div>
 <fieldset class="of-cust"><legend>お客様情報</legend>
-<p class="of-alert of-cust-alert">※ お客様情報に不備があり、折り返しのご連絡が取れない場合は、ご注文を破棄させていただきます。お名前・電話番号・配送先住所は、お間違いのないようご入力ください。</p>
+<p class="of-alert of-cust-alert">※ お客様情報に不備があり、折り返しのご連絡が取れない場合は、ご注文を破棄させていただきます。お名前・電話番号・配送先住所（配送の場合）は、お間違いのないようご入力ください。</p>
 <label>お名前<span class="req">必須</span><input type="text" name="お名前" autocomplete="name" required></label>
 <label>電話番号<span class="req">必須</span><input type="tel" name="電話番号" autocomplete="tel" placeholder="例：090-0000-0000" required></label>
-<label>配送先住所<span class="req">必須</span><input type="text" name="配送先住所" autocomplete="street-address" placeholder="〒・都道府県から" required></label>
+<div class="of-recv" role="radiogroup" aria-labelledby="of-recv-h"><span class="of-recv-h" id="of-recv-h">受け取り方法<span class="req">必須</span></span>
+<label class="of-radio"><input type="radio" name="受け取り方法" value="店頭受け取り" required> 店頭で受け取り（稲垣商店）</label>
+<label class="of-radio"><input type="radio" name="受け取り方法" value="配送"> 配送</label></div>
+<label class="of-date" hidden><span class="of-date-t">受け取り希望日</span><span class="req of-date-req">必須</span><input type="date" name="希望日"><small class="of-date-note"></small></label>
+<label class="of-addr" hidden>配送先住所<span class="req">必須</span><input type="text" name="配送先住所" autocomplete="street-address" placeholder="〒・都道府県から"></label>
 <label>メールアドレス<span class="opt">任意</span><input type="email" name="email" autocomplete="email"></label>
-<label>その他（備考）<span class="opt">任意</span><textarea name="その他" rows="3" maxlength="500" placeholder="お届け希望日時、受け取り方法など"></textarea></label>
+<label>その他（備考）<span class="opt">任意</span><textarea name="その他" rows="3" maxlength="500" placeholder="受け取り・お届けの時間帯のご希望など"></textarea></label>
 </fieldset>
 <div class="of-btns"><button type="button" class="of-clear">クリア</button><button type="submit" class="of-send">送信する</button></div>
 <p id="of-note" class="of-note" role="status"></p>
@@ -200,8 +204,9 @@
 
 <script src="js/products.js?v=20261216" defer></script>
 <script src="js/product-photos.js?v=20261212b" defer></script>
-<script src="js/order.js?v=9" defer></script>
-<script src="js/script.js?v=7" defer></script>
+<script src="js/hours.js?v=1" defer></script>
+<script src="js/order.js?v=10" defer></script>
+<script src="js/script.js?v=8" defer></script>
 <script src="../js/trend.js?v=1" defer></script>
 </body>
 </html>

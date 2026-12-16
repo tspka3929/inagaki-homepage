@@ -191,3 +191,39 @@ let openVideo = null;
     });
   });
 })();
+
+// 営業時間の横に「営業中」「本日定休日」などを表示（日本時間・定休日は hours.js）
+(function () {
+  const SD = window.ShopDays;
+  const boxes = document.querySelectorAll('[data-today]');
+  if (!SD || !boxes.length || !window.fetch) return;
+  async function show(box) {
+    const shop = box.dataset.today;
+    const cfg = SD.SHOPS[shop];
+    if (!cfg) return;
+    const t = SD.now();
+    const open = SD.toMin(cfg.open), close = SD.toMin(cfg.close);
+    let cls, text, sub = '';
+    if (await SD.isClosed(shop, t)) {
+      cls = 'is-closed'; text = '本日定休日';
+    } else if (t.min < open) {
+      cls = 'is-off'; text = '本日 ' + cfg.open.replace(/^0/, '') + 'から営業';
+    } else if (t.min < close) {
+      cls = 'is-open'; text = '営業中'; sub = '（' + cfg.close + 'まで）';
+    } else {
+      cls = 'is-off'; text = '本日の営業は終了しました';
+    }
+    // 定休日・営業終了後は、次の営業日も出す
+    if (cls === 'is-closed' || t.min >= close) {
+      const n = await SD.nextOpen(shop, t);
+      if (n) sub = '次の営業日 ' + SD.label(n);
+    }
+    box.className = 'today-status ' + cls;
+    box.textContent = text;
+    if (sub) { const s = document.createElement('small'); s.textContent = sub; box.appendChild(s); }
+    box.hidden = false;
+  }
+  const run = () => boxes.forEach(show);
+  run();
+  setInterval(run, 60 * 1000);
+})();

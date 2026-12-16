@@ -224,3 +224,20 @@ html:has(.of-dlg[open]){overflow:hidden}
 .of-go{background:var(--red);color:#fff;border:1px solid var(--red)}
 @media (max-width:640px){.of-confirm{padding:16px}.of-confirm dl{grid-template-columns:1fr;gap:0}.of-confirm dd{margin-bottom:8px}}
 .of-cust .of-alert{margin:0!important}
+
+.of-recv{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px}
+.of-recv-h{flex-basis:100%;font-weight:700}
+.of-recv .req{margin-left:8px;font-size:11px;font-weight:700;color:var(--red)}
+.of-radio{display:inline-flex!important;align-items:center;gap:6px;font-weight:500!important;cursor:pointer}
+.of-radio input{width:auto!important;display:inline!important;margin:0!important;accent-color:var(--red)}
+.of-date input{max-width:14em}
+.of-date-note{display:block;margin-top:4px;font-size:12px;font-weight:400;color:var(--mute)}
+.of-cust label[hidden]{display:none}
+/* 本日営業中／本日定休日 */
+.today-status{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:999px;border:1px solid currentColor;font-size:13px;font-weight:700;line-height:1.7;vertical-align:1px}
+.today-status.is-open{color:#2e8b57}
+.today-status.is-closed{color:var(--red)}
+.today-status.is-off{color:var(--mute)}
+.today-status small{font-weight:500;margin-left:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .today-status.is-open{color:#5fcf8f}}
+:root[data-theme="dark"] .today-status.is-open{color:#5fcf8f}

@@ -114,6 +114,43 @@
     update();
   });
 
+  // 受け取り方法：店頭なら受け取り希望日（必須）、配送なら配送先住所（必須）とお届け希望日（任意）
+  const SHOP = 'inagaki-shoten';
+  const SD = window.ShopDays;
+  const dateBox = form.querySelector('.of-date');
+  const dateIn = dateBox.querySelector('input');
+  const dateNote = dateBox.querySelector('.of-date-note');
+  const addrBox = form.querySelector('.of-addr');
+  const addrIn = addrBox.querySelector('input');
+  const method = () => (form.querySelector("input[name='受け取り方法']:checked") || {}).value || '';
+  function recv() {
+    const m = method();
+    dateBox.hidden = !m;
+    addrBox.hidden = m !== '配送';
+    addrIn.required = m === '配送';
+    dateIn.required = m === '店頭受け取り';
+    dateBox.querySelector('.of-date-t').textContent = m === '配送' ? 'お届け希望日' : '受け取り希望日';
+    const tag = dateBox.querySelector('.of-date-req');
+    tag.className = (m === '配送' ? 'opt' : 'req') + ' of-date-req';
+    tag.textContent = m === '配送' ? '任意' : '必須';
+    if (SD) dateIn.min = SD.iso(SD.add(SD.now(), 1));   // 明日から選べる
+    dateNote.textContent = m === '配送' ? '※ 地域によってはご希望に添えない場合があります。' : (m ? '※ 定休日はお選びいただけません。' : '');
+    checkDate();
+  }
+  // 店頭受け取りの日が定休日なら、送信できないようにする
+  async function checkDate() {
+    dateIn.setCustomValidity('');
+    if (!SD || method() !== '店頭受け取り' || !dateIn.value) return;
+    const day = SD.parse(dateIn.value);
+    if (await SD.isClosed(SHOP, day)) dateIn.setCustomValidity(SD.label(day) + 'は定休日です。別の日をお選びください。');
+  }
+  form.addEventListener('change', (e) => {
+    if (e.target.name === '受け取り方法') recv();
+    if (e.target === dateIn) checkDate();
+  });
+  form.addEventListener('reset', () => setTimeout(recv));
+  recv();
+
   form.querySelector('.of-clear').addEventListener('click', () => {
     if (!confirm('入力した内容をすべて消しますか？')) return;
     form.reset(); note.textContent = ''; update();
@@ -141,8 +178,9 @@
     String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 
   // 送信ボタン → 入力チェック → 確認画面
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    await checkDate();
     const picked = rows.filter((r) => count(r) > 0);
     if (!picked.length) {
       note.textContent = '商品の数量を1つ以上入力してください。';
@@ -164,10 +202,14 @@
     const data = {
       'お名前': f.get('お名前'),
       '電話番号': f.get('電話番号'),
-      '配送先住所': f.get('配送先住所'),
+      '受け取り方法': method() === '配送' ? '配送' : '店頭で受け取り（稲垣商店）',
       'ご注文内容': lines.join('\n'),
       '合計金額（目安）': yen(total) + (picked.some((r) => typeof r.p.price !== 'number') ? '（重さで決まる商品・お問い合わせの商品、送料は含まず）' : '（送料は含まず）')
     };
+    const dateKey = method() === '配送' ? 'お届け希望日' : '受け取り希望日';
+    const day = dateIn.value && SD ? SD.parse(dateIn.value) : null;
+    data[dateKey] = day ? day.y + '年' + SD.label(day) : (dateIn.value || '（指定なし）');
+    if (method() === '配送') data['配送先住所'] = f.get('配送先住所');
     const mail = String(f.get('email') || '').trim();
     data['メールアドレス'] = mail || '（なし）';
     data['その他（備考）'] = String(f.get('その他') || '').trim() || '（なし）';
@@ -183,7 +225,7 @@
     dlgBody.appendChild(sum.querySelector('.of-aside').cloneNode(true));
     sec('お客様情報');
     const dl = document.createElement('dl');
-    ['お名前', '電話番号', '配送先住所', 'メールアドレス', 'その他（備考）'].forEach((k) => {
+    ['お名前', '電話番号', '受け取り方法', dateKey, '配送先住所', 'メールアドレス', 'その他（備考）'].filter((k) => k in data).forEach((k) => {
       const dt = document.createElement('dt'); dt.textContent = k;
       const dd = document.createElement('dd'); dd.textContent = data[k];
       dl.append(dt, dd);
