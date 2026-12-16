@@ -53,7 +53,7 @@ if (toggleMapBtn && inabMapBox) {
           nameCell.appendChild(sp);
         }
       }
-      nameCell.appendChild(document.createTextNode(p.name));
+      nameCell.appendChild(document.createTextNode(p.label || p.name));
       const td = tr.insertCell();
       const v = yen(p.price);
       if (v) { td.textContent = v; } else { const s = document.createElement('span'); s.className = 'ask'; s.textContent = 'お問い合わせください'; td.appendChild(s); }

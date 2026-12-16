@@ -112,6 +112,7 @@ footer{padding:48px 20px calc(48px + env(safe-area-inset-bottom,0px));text-align
 .ask{font-size:13px;color:var(--mute);margin:0}
 .to-order{display:inline-block;margin-top:20px;font-size:14px;color:var(--red);border-bottom:1px solid currentColor;text-decoration:none;padding-bottom:1px}
 @media (max-width:720px){.tab{font-size:14px;padding:12px 2px}}
+@media (max-width:480px){.tab{flex:1 1 auto;white-space:nowrap;font-size:12.5px;letter-spacing:0;padding:12px 3px}}
 /* アルバイト募集の枠線：店舗のイメージカラー */
 .shop.a .job{border-color:var(--red)}
 .shop.b .job{border-color:var(--brass)}

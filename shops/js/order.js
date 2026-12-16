@@ -37,7 +37,7 @@
     items.forEach((p) => {
       const kg = isKg(p);
       const tr = body.insertRow();
-      const name = tr.insertCell(); name.className = 'of-name'; name.textContent = p.name;
+      const name = tr.insertCell(); name.className = 'of-name'; name.textContent = p.label || p.name;
       const price = tr.insertCell(); price.className = 'of-price'; price.textContent = priceText(p);
       if (p.unit) { const u = document.createElement('small'); u.textContent = p.unit; price.appendChild(u); }
       const qc = tr.insertCell(); qc.className = 'of-qty';

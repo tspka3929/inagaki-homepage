@@ -1,5 +1,5 @@
 // data/build_products.py が自動作成するファイルです。直接編集せず、xlsxを更新して作り直してください。
-const PRODUCT_TABS = ["野菜系", "その他①", "その他②", "肉系"];
+const PRODUCT_TABS = ["野菜系", "その他①", "その他②", "国産牛", "国産ハーブ豚"];
 const PRODUCTS = [
  {
   "cat": "野菜系",
@@ -200,57 +200,66 @@ const PRODUCTS = [
   "unit": ""
  },
  {
-  "cat": "肉系",
+  "cat": "国産牛",
   "name": "国産牛 牛すじ",
   "price": 990,
-  "unit": ""
+  "unit": "",
+  "label": "牛すじ"
  },
  {
-  "cat": "肉系",
+  "cat": "国産牛",
   "name": "国産牛 牛テール",
   "price": "1,700円～/kg",
-  "unit": "＋消費税"
+  "unit": "＋消費税",
+  "label": "牛テール"
  },
  {
-  "cat": "肉系",
+  "cat": "国産牛",
   "name": "国産牛 上小肉",
   "price": "4,000円～/kg",
-  "unit": "＋消費税"
+  "unit": "＋消費税",
+  "label": "上小肉"
  },
  {
-  "cat": "肉系",
+  "cat": "国産牛",
   "name": "国産牛 オトシ",
   "price": "4,000円～/kg",
-  "unit": "＋消費税"
+  "unit": "＋消費税",
+  "label": "オトシ"
  },
  {
-  "cat": "肉系",
+  "cat": "国産牛",
   "name": "国産牛 カイノミ",
   "price": null,
-  "unit": ""
+  "unit": "",
+  "label": "カイノミ"
  },
  {
-  "cat": "肉系",
+  "cat": "国産牛",
   "name": "国産牛 ホホ",
   "price": "2,600円～/kg",
-  "unit": "＋消費税"
+  "unit": "＋消費税",
+  "label": "ホホ"
  },
  {
-  "cat": "肉系",
+  "cat": "国産牛",
   "name": "国産牛 アキレス",
   "price": "1,200円～/kg",
-  "unit": "＋消費税"
+  "unit": "＋消費税",
+  "label": "アキレス"
  },
  {
-  "cat": "肉系",
+  "cat": "国産ハーブ豚",
   "name": "国産ハーブ豚 肩ロース",
   "price": null,
-  "unit": ""
+  "unit": "",
+  "label": "肩ロース"
  },
  {
-  "cat": "肉系",
+  "cat": "国産ハーブ豚",
   "name": "国産ハーブ豚 バラ",
   "price": null,
-  "unit": ""
+  "unit": "",
+  "label": "バラ"
  }
 ];
