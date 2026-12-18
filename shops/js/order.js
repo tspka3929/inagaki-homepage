@@ -268,22 +268,79 @@
 
   dlg.querySelector('.of-back').addEventListener('click', () => dlg.close());
 
-  // 自動返信を頼む。お客様へ送れたときだけ true（失敗しても、お店への注文メールは届いている）
-  async function askReply(data) {
-    if (!REPLY_URL) return false;
+  // 自動返信と表への記録を頼む。時間がかかるので待たない（失敗しても、お店への注文メールは届いている）
+  function askReply(data) {
+    if (!REPLY_URL) return;
+    // keepalive：お客様がすぐにページを閉じても、送信を最後まで続ける
+    fetch(REPLY_URL, { method: 'POST', body: JSON.stringify(data), keepalive: true }).catch(() => {});
+  }
+
+  // 送信中・送信結果の画面
+  const wait = document.getElementById('of-wait');
+  const waitTitle = wait.querySelector('h4');
+  const waitText = wait.querySelector('.of-wait-text');
+  const waitNo = wait.querySelector('.of-wait-no');
+  const waitClose = wait.querySelector('.of-wait-close');
+  const waitCancel = wait.querySelector('.of-wait-cancel');
+  let sending = false;
+  let cancelSend = null;   // 送信中だけ、送信を止める関数が入る
+  waitCancel.addEventListener('click', () => { if (cancelSend) cancelSend(); });
+  // 送信中は、Escキーやスマホの「戻る」で閉じさせない（閉じられたら開き直す）
+  document.addEventListener('keydown', (e) => { if (sending && e.key === 'Escape') e.preventDefault(); }, true);
+  wait.addEventListener('cancel', (e) => { if (sending) e.preventDefault(); });
+  wait.addEventListener('close', () => { if (sending) wait.showModal(); });
+  waitClose.addEventListener('click', () => wait.close());
+
+  function showWait(state, title, text, no) {
+    sending = state === 'sending' || state === 'canceling';
+    wait.dataset.state = state;
+    waitTitle.textContent = title;
+    waitText.textContent = text;
+    waitNo.hidden = !no;
+    waitNo.querySelector('b').textContent = no || '';
+    waitClose.hidden = sending;
+    waitCancel.hidden = state !== 'sending';
+    if (!wait.open) wait.showModal();
+    // 送信中はボタンに合わせない（Enterキーの押しすぎでキャンセルされないように）
+    (sending ? wait : waitClose).focus();
+  }
+
+  // お店あてに FormSubmit で送る
+  async function postShop(data, signal) {
+    const r = await fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+      signal: signal
+    });
+    const j = await r.json();
+    if (j.success !== 'true' && j.success !== true) throw new Error();
+  }
+
+  // キャンセル：送信を止めても注文が届いている場合があるので、お店に取り消しを知らせる
+  async function sendCancel(data) {
+    showWait('canceling', 'キャンセルしています…', 'このまま少しお待ちください。');
     const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 20000);
+    const timer = setTimeout(() => stop.abort(), 45000);
     try {
-      const r = await fetch(REPLY_URL, { method: 'POST', body: JSON.stringify(data), signal: stop.signal });
-      const j = await r.json();
-      return j.ok === true && j.mailed === true;
+      await postShop({
+        '受付番号': data['受付番号'], 'お名前': data['お名前'], '電話番号': data['電話番号'],
+        'ご連絡': 'お客様が送信中にキャンセルしました。この受付番号の注文メールが届いていても、無効としてください。',
+        _subject: '【キャンセル】' + data['受付番号'] + ' ' + data['お名前'],
+        _captcha: 'false', _template: 'table'
+      }, stop.signal);
+      const text = 'ご注文は受け付けていません。入力内容は残っていますので、直してからもう一度送信できます。';
+      note.textContent = 'キャンセルしました。' + text;
+      showWait('canceled', 'キャンセルしました', text);
     } catch (e) {
-      return false;
+      const text = '送信は止めましたが、ご注文がお店に届いている場合があります。お手数ですが、お電話かショートメールでキャンセルをお知らせください。';
+      note.textContent = text;
+      showWait('error', 'キャンセルを確認できませんでした', text, data['受付番号']);
     } finally { clearTimeout(timer); }
   }
 
   // 確認画面の「この内容で送信する」
-  dlg.querySelector('.of-go').addEventListener('click', () => {
+  dlg.querySelector('.of-go').addEventListener('click', async () => {
     if (!pending) return;
     const now = new Date();
     const no = receiptNo(now);
@@ -296,23 +353,35 @@
     const hasMail = !!data.email;
     dlg.close(); pending = null;
     const btn = form.querySelector('.of-send');
-    btn.disabled = true; note.textContent = '送信中です…';
-    fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    }).then((r) => r.json()).then(async (j) => {
-      if (j.success === 'true' || j.success === true) {
-        const mailed = await askReply(data);
-        form.reset(); update();
-        note.textContent = '送信しました（受付番号：' + no + '）。' + (mailed
-          ? 'ご入力のメールアドレスに、受付番号とご注文内容をお送りしました。届かない場合は、迷惑メールフォルダもご確認ください。'
-          : '受付番号をお控えください。') +
-          'ご用意と金額が確定しましたら、お振込先とあわせて' + (hasMail ? 'メール・' : '') + 'ショートメールまたはお電話でご連絡します。';
-      } else { throw new Error(); }
-    }).catch(() => {
-      note.textContent = '送信に失敗しました。お手数ですが、お電話かショートメールでご連絡ください。';
-    }).then(() => { btn.disabled = false; });
+    btn.disabled = true; note.textContent = '';
+    showWait('sending', '送信しています…', 'このまま少しお待ちください。画面を閉じたり、戻ったりしないでください。');
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 45000);
+    let canceled = false;
+    cancelSend = () => { canceled = true; cancelSend = null; stop.abort(); };
+    try {
+      await postShop(data, stop.signal);
+      if (canceled) throw new Error();
+      cancelSend = null;
+      askReply(data);
+      form.reset(); update();
+      const text = (hasMail && REPLY_URL
+        ? '受付番号とご注文内容を、ご入力のメールアドレスにお送りします。届かない場合は、迷惑メールフォルダをご確認ください。' : '') +
+        'ご用意と金額が確定しましたら、お振込先とあわせて' + (hasMail ? 'メール・' : '') + 'ショートメールまたはお電話でご連絡します。';
+      note.textContent = '送信しました（受付番号：' + no + '）。受付番号をお控えください。' + text;
+      showWait('done', '送信しました', text, no);
+    } catch (e) {
+      cancelSend = null;
+      if (canceled) { await sendCancel(data); return; }
+      // 時間切れのときは届いている場合もあるので、二重のご注文にならないよう言い分ける
+      const text = stop.signal.aborted
+        ? '送信できたか確認できませんでした。二重のご注文を防ぐため、もう一度送信する前に、お電話かショートメールでお問い合わせください。'
+        : '送信に失敗しました。お手数ですが、お電話かショートメールでご連絡ください。';
+      note.textContent = text;
+      showWait('error', stop.signal.aborted ? '送信を確認できませんでした' : '送信できませんでした', text);
+    } finally {
+      clearTimeout(timer); btn.disabled = false;
+    }
   });
 
   update();

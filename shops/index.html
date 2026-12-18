@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&family=Dela+Gothic+One&family=Klee+One:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
 <!-- デザイン切替（いつもの／今風（試作））: 今風は html に class="trend" が付いたときだけ効く -->
 <link rel="stylesheet" href="../css/switch.css?v=1">
-<link rel="stylesheet" href="css/trend.css?v=6">
+<link rel="stylesheet" href="css/trend.css?v=7">
 <script>try{if(localStorage.getItem("inagaki-design")==="trend")document.documentElement.classList.add("trend")}catch(e){}</script>
 </head>
 <body>
@@ -125,6 +125,14 @@
 </dialog>
 </form>
 </dialog>
+<dialog class="of-confirm of-wait" id="of-wait" tabindex="-1" aria-labelledby="of-wait-h">
+<div class="of-spin" aria-hidden="true"></div>
+<h4 id="of-wait-h" aria-live="polite"></h4>
+<p class="of-wait-no" hidden>受付番号<b></b><small>お控えください</small></p>
+<p class="of-wait-text"></p>
+<button type="button" class="of-back of-wait-cancel" hidden>送信をキャンセル</button>
+<button type="button" class="of-go of-wait-close" hidden>閉じる</button>
+</dialog>
 <p class="ordernote">休業日（水曜日）に届いたメールは、翌営業日にご返信します。</p>
 <div class="bank"><strong>お支払いについて</strong>
 <dl class="facts">
@@ -206,7 +214,7 @@
 <script src="js/products.js?v=20261216" defer></script>
 <script src="js/product-photos.js?v=20261212b" defer></script>
 <script src="js/hours.js?v=1" defer></script>
-<script src="js/order.js?v=15" defer></script>
+<script src="js/order.js?v=16" defer></script>
 <script src="js/script.js?v=8" defer></script>
 <script src="../js/trend.js?v=1" defer></script>
 </body>

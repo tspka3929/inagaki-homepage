@@ -81,7 +81,7 @@
 .trend .or{font-family:var(--hand);font-weight:600}
 .trend .oform-open{border-radius:999px;font-weight:500}
 @media (min-width:641px){.trend .of-dlg{border-radius:20px}}
-.trend .of-btns button{border-radius:999px}
+.trend .of-btns button,.trend .of-wait-close,.trend .of-wait-cancel{border-radius:999px}
 .trend .of-table{border-radius:14px}
 .trend .of-sum,.trend .of-cust,.trend .of-confirm{border-radius:16px}
 
