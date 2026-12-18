@@ -292,7 +292,7 @@
   waitClose.addEventListener('click', () => wait.close());
 
   function showWait(state, title, text, no) {
-    sending = state === 'sending' || state === 'canceling';
+    sending = state === 'sending';
     wait.dataset.state = state;
     waitTitle.textContent = title;
     waitText.textContent = text;
@@ -311,31 +311,34 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data),
-      signal: signal
+      signal: signal,
+      keepalive: true   // 途中でページを閉じても、送信を最後まで続ける
     });
     const j = await r.json();
     if (j.success !== 'true' && j.success !== true) throw new Error();
   }
 
   // キャンセル：送信を止めても注文が届いている場合があるので、お店に取り消しを知らせる
+  // 画面はすぐに「キャンセルしました」を出し、お店への連絡は裏で送る
   async function sendCancel(data) {
-    showWait('canceling', 'キャンセルしています…', 'このまま少しお待ちください。');
+    const no = data['受付番号'];
+    const done = 'ご注文を取り消しました。入力内容は残っていますので、直してからもう一度送信できます。';
+    note.textContent = 'キャンセルしました。' + done;
+    showWait('canceled', 'キャンセルしました', done);
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 45000);
     try {
       await postShop({
-        '受付番号': data['受付番号'], 'お名前': data['お名前'], '電話番号': data['電話番号'],
+        '受付番号': no, 'お名前': data['お名前'], '電話番号': data['電話番号'],
         'ご連絡': 'お客様が送信中にキャンセルしました。この受付番号の注文メールが届いていても、無効としてください。',
-        _subject: '【キャンセル】' + data['受付番号'] + ' ' + data['お名前'],
+        _subject: '【キャンセル】' + no + ' ' + data['お名前'],
         _captcha: 'false', _template: 'table'
       }, stop.signal);
-      const text = 'ご注文は受け付けていません。入力内容は残っていますので、直してからもう一度送信できます。';
-      note.textContent = 'キャンセルしました。' + text;
-      showWait('canceled', 'キャンセルしました', text);
     } catch (e) {
-      const text = '送信は止めましたが、ご注文がお店に届いている場合があります。お手数ですが、お電話かショートメールでキャンセルをお知らせください。';
-      note.textContent = text;
-      showWait('error', 'キャンセルを確認できませんでした', text, data['受付番号']);
+      // お店に知らせられなかったときだけ案内する（次の送信中や、別の結果を表示中なら終わるまで待つ）
+      while (sending || (wait.open && wait.dataset.state !== 'canceled')) await new Promise((r) => setTimeout(r, 300));
+      showWait('error', 'キャンセルをお店に連絡できませんでした',
+        '先ほどキャンセルしたご注文が、お店に届いている場合があります。お手数ですが、この受付番号のキャンセルを、お電話かショートメールでお知らせください。', no);
     } finally { clearTimeout(timer); }
   }
 
@@ -372,7 +375,7 @@
       showWait('done', '送信しました', text, no);
     } catch (e) {
       cancelSend = null;
-      if (canceled) { await sendCancel(data); return; }
+      if (canceled) { sendCancel(data); return; }
       // 時間切れのときは届いている場合もあるので、二重のご注文にならないよう言い分ける
       const text = stop.signal.aborted
         ? '送信できたか確認できませんでした。二重のご注文を防ぐため、もう一度送信する前に、お電話かショートメールでお問い合わせください。'
