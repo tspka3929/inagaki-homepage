@@ -4,6 +4,9 @@
   // 受信用メールアドレス（トップページのお問い合わせと同じ宛先）※仮の宛先
   const MAIL_TO = 'tspka3929@gmail.com';
 
+  // お客様への自動返信と注文の記録（Google Apps Script のウェブアプリのURL）。空なら使わない
+  const REPLY_URL = 'https://script.google.com/macros/s/AKfycbz2Ehi_TsKKqBYHxoVQhs9PfoO40TbI0ERENr7vpzayTEsOWw_yvp3fIAxrDCCsHtFAHA/exec';
+
   const form = document.getElementById('of');
   if (!form || typeof PRODUCTS === 'undefined') return;
   const body = document.getElementById('of-body');
@@ -265,6 +268,20 @@
 
   dlg.querySelector('.of-back').addEventListener('click', () => dlg.close());
 
+  // 自動返信を頼む。お客様へ送れたときだけ true（失敗しても、お店への注文メールは届いている）
+  async function askReply(data) {
+    if (!REPLY_URL) return false;
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 20000);
+    try {
+      const r = await fetch(REPLY_URL, { method: 'POST', body: JSON.stringify(data), signal: stop.signal });
+      const j = await r.json();
+      return j.ok === true && j.mailed === true;
+    } catch (e) {
+      return false;
+    } finally { clearTimeout(timer); }
+  }
+
   // 確認画面の「この内容で送信する」
   dlg.querySelector('.of-go').addEventListener('click', () => {
     if (!pending) return;
@@ -284,10 +301,13 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
-    }).then((r) => r.json()).then((j) => {
+    }).then((r) => r.json()).then(async (j) => {
       if (j.success === 'true' || j.success === true) {
+        const mailed = await askReply(data);
         form.reset(); update();
-        note.textContent = '送信しました（受付番号：' + no + '）。受付番号をお控えください。' +
+        note.textContent = '送信しました（受付番号：' + no + '）。' + (mailed
+          ? 'ご入力のメールアドレスに、受付番号とご注文内容をお送りしました。届かない場合は、迷惑メールフォルダもご確認ください。'
+          : '受付番号をお控えください。') +
           'ご用意と金額が確定しましたら、お振込先とあわせて' + (hasMail ? 'メール・' : '') + 'ショートメールまたはお電話でご連絡します。';
       } else { throw new Error(); }
     }).catch(() => {
