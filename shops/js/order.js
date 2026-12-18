@@ -105,7 +105,7 @@
     sum.appendChild(s);
   }
 
-  body.addEventListener('input', update);
+  body.addEventListener('input', () => { update(); if (typeof recv === 'function') recv(); });
   // 数量は整数に、kg単価の商品は 0 か 1 にそろえる
   body.addEventListener('change', (e) => {
     const r = rows.find((x) => x.qty === e.target);
@@ -121,6 +121,7 @@
   const dateIn = dateBox.querySelector('input');
   const dateNote = dateBox.querySelector('.of-date-note');
   const addrBox = form.querySelector('.of-addr');
+  const meatAlert = form.querySelector('.of-meat-alert');
   const addrIn = addrBox.querySelector('input');
   const method = () => (form.querySelector("input[name='受け取り方法']:checked") || {}).value || '';
   function recv() {
@@ -133,16 +134,42 @@
     const tag = dateBox.querySelector('.of-date-req');
     tag.className = (m === '配送' ? 'opt' : 'req') + ' of-date-req';
     tag.textContent = m === '配送' ? '任意' : '必須';
-    if (SD) dateIn.min = SD.iso(SD.add(SD.now(), 1));   // 明日から選べる
-    dateNote.textContent = m === '配送' ? '※ 地域によってはご希望に添えない場合があります。' : (m ? '※ 定休日はお選びいただけません。' : '');
+    if (SD) dateIn.min = SD.iso(earliest());
+    const notes = [];
+    if (m === '店頭受け取り') notes.push('※ 定休日はお選びいただけません。');
+    if (m === '配送') notes.push('※ 地域によってはご希望に添えない場合があります。');
+    dateNote.textContent = notes.join('');
+    // 国産牛・国産ハーブ豚を選んでいるときは、色付きの囲みで知らせる
+    const meat = !!SD && meatPicked();
+    meatAlert.hidden = !meat;
+    if (meat) {
+      meatAlert.textContent = '';
+      const p1 = document.createElement('p');
+      p1.textContent = '※ 国産牛・国産ハーブ豚はご用意に1週間ほどかかります。' + SD.label(earliest()) + '以降をお選びください。';
+      const p2 = document.createElement('p');
+      p2.textContent = 'キムチなど、すぐにご用意できる商品をお早めに受け取りたい場合は、国産牛・国産ハーブ豚とは別々にご注文いただくとスムーズです。';
+      meatAlert.append(p1, p2);
+    }
     checkDate();
   }
   // 店頭受け取りの日が定休日なら、送信できないようにする
+  // 国産牛・国産ハーブ豚はすぐに用意できないので、希望日は1週間先から（ほかは明日から）
+  const MEAT_TABS = ['国産牛', '国産ハーブ豚'];
+  const MEAT_DAYS = 7;
+  const meatPicked = () => rows.some((r) => count(r) > 0 && MEAT_TABS.includes(r.p.cat));
+  const earliest = () => SD.add(SD.now(), meatPicked() ? MEAT_DAYS : 1);
   async function checkDate() {
     dateIn.setCustomValidity('');
-    if (!SD || method() !== '店頭受け取り' || !dateIn.value) return;
+    if (!SD || !method() || !dateIn.value) return;
     const day = SD.parse(dateIn.value);
-    if (await SD.isClosed(SHOP, day)) dateIn.setCustomValidity(SD.label(day) + 'は定休日です。別の日をお選びください。');
+    const min = earliest();
+    if (SD.iso(day) < SD.iso(min)) {
+      dateIn.setCustomValidity(meatPicked()
+        ? '国産牛・国産ハーブ豚はご用意に1週間ほどかかります。' + SD.label(min) + '以降をお選びください。'
+        : SD.label(min) + '以降をお選びください。');
+      return;
+    }
+    if (method() === '店頭受け取り' && await SD.isClosed(SHOP, day)) dateIn.setCustomValidity(SD.label(day) + 'は定休日です。別の日をお選びください。');
   }
   form.addEventListener('change', (e) => {
     if (e.target.name === '受け取り方法') recv();
@@ -238,6 +265,36 @@
 
   dlg.querySelector('.of-back').addEventListener('click', () => dlg.close());
 
+  // お客様への自動返信メールの本文
+  function autoReply(d) {
+    const keys = ['受け取り方法', '受け取り希望日', 'お届け希望日', '配送先住所', 'その他（備考）'];
+    return [
+      d['お名前'] + ' 様',
+      '',
+      'このたびは稲垣商店へのご予約・お取り寄せのお申し込み、ありがとうございます。',
+      '以下の内容で受け付けました。',
+      '',
+      '■ 受付番号：' + d['受付番号'],
+      '■ 受付日時：' + d['送信日時'],
+      '',
+      '■ ご注文内容',
+      d['ご注文内容'],
+      '■ 合計金額（目安）：' + d['合計金額（目安）'],
+      '',
+      keys.filter((k) => k in d).map((k) => '■ ' + k + '：' + d[k]).join('\n'),
+      '',
+      '※ 時期や入荷状況により、ご期待に添えない場合や、ご用意できない場合がございます。',
+      '※ 重さで金額が決まる商品・お問い合わせの商品、および送料は、合計に含まれていません。',
+      '',
+      'ご用意と金額が確定しましたら、お振込先とあわせて、メール・ショートメール・お電話のいずれかでご連絡します。',
+      'お問い合わせの際は、受付番号をお伝えください。',
+      '',
+      '稲垣商店（横浜南部市場 食の専門店街）',
+      'TEL 090-6396-2498（営業時間 7:00〜17:00／水曜定休）',
+      '※ ご不明な点は、お電話またはショートメールでお問い合わせください。'
+    ].join('\n');
+  }
+
   // 確認画面の「この内容で送信する」
   dlg.querySelector('.of-go').addEventListener('click', () => {
     if (!pending) return;
@@ -248,6 +305,9 @@
     data._captcha = 'false';
     data._template = 'table';
     data._honey = String(new FormData(form).get('_honey') || '');
+    // メールアドレスを入れたお客様には、受付番号とご注文内容を自動で返信する（振込先は書かない）
+    if (data.email) data._autoresponse = autoReply(data);
+    const hasMail = !!data.email;
     dlg.close(); pending = null;
     const btn = form.querySelector('.of-send');
     btn.disabled = true; note.textContent = '送信中です…';
@@ -258,7 +318,10 @@
     }).then((r) => r.json()).then((j) => {
       if (j.success === 'true' || j.success === true) {
         form.reset(); update();
-        note.textContent = '送信しました（受付番号：' + no + '）。内容を確認のうえ、お電話またはメールでご連絡します。';
+        note.textContent = '送信しました（受付番号：' + no + '）。' + (hasMail
+          ? 'ご入力のメールアドレスに、受付番号とご注文内容をお送りしました。'
+          : '受付番号をお控えください。') +
+          'ご用意と金額が確定しましたら、お振込先とあわせて' + (hasMail ? 'メール・' : '') + 'ショートメールまたはお電話でご連絡します。';
       } else { throw new Error(); }
     }).catch(() => {
       note.textContent = '送信に失敗しました。お手数ですが、お電話かショートメールでご連絡ください。';

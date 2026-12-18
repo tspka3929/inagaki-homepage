@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500&family=Dela+Gothic+One&family=Klee+One:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=20">
 <!-- デザイン切替（いつもの／今風（試作））: 今風は html に class="trend" が付いたときだけ効く -->
 <link rel="stylesheet" href="../css/switch.css?v=1">
 <link rel="stylesheet" href="css/trend.css?v=6">
@@ -109,9 +109,10 @@
 <div class="of-recv" role="radiogroup" aria-labelledby="of-recv-h"><span class="of-recv-h" id="of-recv-h">受け取り方法<span class="req">必須</span></span>
 <label class="of-radio"><input type="radio" name="受け取り方法" value="店頭受け取り" required> 店頭で受け取り（稲垣商店）</label>
 <label class="of-radio"><input type="radio" name="受け取り方法" value="配送"> 配送</label></div>
+<div class="of-alert of-meat-alert" hidden></div>
 <label class="of-date" hidden><span class="of-date-t">受け取り希望日</span><span class="req of-date-req">必須</span><input type="date" name="希望日"><small class="of-date-note"></small></label>
 <label class="of-addr" hidden>配送先住所<span class="req">必須</span><input type="text" name="配送先住所" autocomplete="street-address" placeholder="〒・都道府県から"></label>
-<label>メールアドレス<span class="opt">任意</span><input type="email" name="email" autocomplete="email"></label>
+<label>メールアドレス<span class="opt">任意</span><input type="email" name="email" autocomplete="email"><small class="of-mail-note">ご入力いただくと、受付番号とご注文内容をメールでお送りします。お持ちでない場合は、お振込先などをショートメールまたはお電話でお知らせします。</small></label>
 <label>その他（備考）<span class="opt">任意</span><textarea name="その他" rows="3" maxlength="500" placeholder="受け取り・お届けの時間帯のご希望など"></textarea></label>
 </fieldset>
 <div class="of-btns"><button type="button" class="of-clear">クリア</button><button type="submit" class="of-send">送信する</button></div>
@@ -205,7 +206,7 @@
 <script src="js/products.js?v=20261216" defer></script>
 <script src="js/product-photos.js?v=20261212b" defer></script>
 <script src="js/hours.js?v=1" defer></script>
-<script src="js/order.js?v=10" defer></script>
+<script src="js/order.js?v=13" defer></script>
 <script src="js/script.js?v=8" defer></script>
 <script src="../js/trend.js?v=1" defer></script>
 </body>

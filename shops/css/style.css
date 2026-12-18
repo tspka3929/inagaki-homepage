@@ -241,3 +241,7 @@ html:has(.of-dlg[open]){overflow:hidden}
 .today-status small{font-weight:500;margin-left:4px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .today-status.is-open{color:#5fcf8f}}
 :root[data-theme="dark"] .today-status.is-open{color:#5fcf8f}
+.of-mail-note{display:block;margin-top:4px;font-size:12px;font-weight:400;line-height:1.6;color:var(--mute)}
+.of-meat-alert{margin:0!important;border-color:#c98a1a;background:color-mix(in srgb,#e0a020 16%,transparent)}
+.of-meat-alert p{margin:0}
+.of-meat-alert p+p{margin-top:6px;font-weight:500;font-size:13px}
