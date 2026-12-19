@@ -57,6 +57,12 @@ const PRODUCTS = [
  },
  {
   "cat": "野菜系",
+  "name": "オイキムチ",
+  "price": 400,
+  "unit": ""
+ },
+ {
+  "cat": "野菜系",
   "name": "トマトキムチ",
   "price": 300,
   "unit": ""

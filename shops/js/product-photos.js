@@ -9,6 +9,7 @@ const PRODUCT_PHOTOS = {
  "チャンジャ（特大）": "images/inagaki-shoten/チャンジャ.jpg?v=e5e7a8e7",
  "カクテキ": "images/inagaki-shoten/カクテキ.jpg?v=d9fc8e30",
  "ながいもキムチ": "images/inagaki-shoten/長いも.jpg?v=6b987eba",
+ "オイキムチ": "images/inagaki-shoten/オイキムチ.jpg?v=6c6ea85a",
  "青ネギキムチ": "images/inagaki-shoten/青ネギ.jpg?v=6632e633",
  "クラゲチャンジャ": "images/inagaki-shoten/クラゲ.jpg?v=e5adeb16",
  "サキイカキムチ": "images/inagaki-shoten/サキイカ.jpg?v=c631d224",
