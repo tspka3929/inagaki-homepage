@@ -259,3 +259,18 @@ html:has(.of-dlg[open]){overflow:hidden}
 .of-wait[data-state=sending] .of-spin{display:block}
 @keyframes of-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.of-spin{animation-duration:3s}}
+/* 稲垣商店のトップ：丸い写真6枚（上3枚・下3枚を右へずらして重ねる。あとの写真ほど手前） */
+.maru{flex:none;width:min(54%,560px);aspect-ratio:878/471;position:relative}
+.maru>*{position:absolute;width:32.35%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--bg)}
+.maru>a{cursor:zoom-in}
+.maru img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.maru>a:hover img{transform:scale(1.06)}
+.maru>a:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
+.maru>:nth-child(1){left:0;top:0}
+.maru>:nth-child(2){left:25.4%;top:0}
+.maru>:nth-child(3){left:50.8%;top:0}
+.maru>:nth-child(4){left:16.85%;bottom:0}
+.maru>:nth-child(5){left:42.25%;bottom:0}
+.maru>:nth-child(6){left:67.65%;bottom:0}
+@media (max-width:720px){.maru{width:100%;max-width:560px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.maru img{transition:none}}
