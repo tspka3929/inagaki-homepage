@@ -309,6 +309,9 @@ html:has(.of-dlg[open]){overflow:hidden}
 /* 店名を途中で改行させない（せまいときは「~ &龍 ~」だけを次の行へ） */
 .shop-head-txt{container-type:inline-size}
 .shop-head h2{word-break:keep-all;font-size:min(clamp(26px,4vw,34px),calc((100cqi - 66px) / 8.4))}
+/* 「稲垣商店」は4文字と短いので大きくする（横の印も文字に合わせる） */
+.shop.a .shop-head h2{white-space:nowrap;font-size:min(clamp(42px,5.5vw,58px),calc((100cqi - 20px) / 5.7))}
+.shop.a .shop-head .tit-ic{width:1.2em;height:1.2em;flex:none}
 .shop-head .nm-sub{white-space:nowrap}
 .shop-head-bg{position:absolute;left:24%;top:-12%;height:124%;aspect-ratio:1;z-index:-1;opacity:.14;fill:none;stroke:#fff;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .shop-head .shop-head-img{border-color:rgba(255,255,255,.3)}
