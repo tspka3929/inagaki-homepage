@@ -1,4 +1,4 @@
-// デザインの切り替え（いつもの／今風（試作））と、今風デザインで使う動き
+// デザインの切り替え（いつもの／今風）と、今風デザインで使う動き
 // トップページ・店舗ページの両方で読み込みます。選んだデザインはブラウザに記憶します。
 (function () {
   var KEY = "inagaki-design";
@@ -11,7 +11,7 @@
     '<div class="ds-sw" role="group" aria-label="デザインの切り替え">' +
     '<i class="ds-knob" aria-hidden="true"></i>' +
     '<button type="button" data-v="classic">いつもの</button>' +
-    '<button type="button" data-v="trend">今風（試作）</button></div>';
+    '<button type="button" data-v="trend">今風</button></div>';
   document.body.insertBefore(bar, document.body.firstChild);
   var btns = bar.querySelectorAll("button");
 
@@ -50,8 +50,9 @@
     if (v === "trend") replay();
   }
   btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.v, true); }); });
-  var cur = "classic";
-  try { if (localStorage.getItem(KEY) === "trend") cur = "trend"; } catch (e) {}
+  // 最初は「今風」。前に「いつもの」を選んだ人だけ「いつもの」で開く（各ページの <head> の1行も同じ決まり）
+  var cur = "trend";
+  try { if (localStorage.getItem(KEY) === "classic") cur = "classic"; } catch (e) {}
   set(cur, false);
 
   // スクロールで、ふわっと表示（見た目が変わるのは今風のときだけ）
