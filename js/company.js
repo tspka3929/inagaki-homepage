@@ -50,7 +50,7 @@ f.addEventListener("submit", function (e) {
   }).then(function () { btn.disabled = false; });
 });
 
-// 背景の矢印：手に持ったコンテナから右へ、いろいろな店舗・倉庫へ伸びる（今風デザインのとき）
+// 背景の矢印：「市場から、まっすぐ。」の文字の中心から右へ、いろいろな店舗・倉庫へ伸びる（今風デザインのとき）
 // 「市場から、まっすぐ。」を押すと、もう一度伸びる
 (function () {
   var WAIT = 2200; // 最初の表示だけ、赤い丸を待つ時間（ミリ秒）。押したときは待たずに伸ばす
@@ -81,26 +81,6 @@ f.addEventListener("submit", function (e) {
     // 小さな店
     house: [30, 32, "<path " + F + ' d="M4 31V13H26V31Z"/><path ' + P + ' d="M15 2L29 13H1Z"/><path ' + P + ' stroke-width="1.6" d="M12 20H19V31H12Z"/>']
   };
-  // 始まりの点に置くイラスト：コンテナの山と、コンテナを持つ人（地面は縦66）
-  // 肉のパックが入った網目のコンテナ3段
-  var CARGO = LINE +
-    '<path fill="#d9ecf4" stroke-width="1.8" d="M-51 27V24Q-51 21 -48 21H-35Q-32 21 -32 24V27ZM-28 27V24Q-28 21 -25 21H-12Q-9 21 -9 24V27Z"/>' + // 肉のパック
-    [27, 40, 53].map(function (y) { // コンテナ（1段の高さ13）
-      var slits = [-49, -45, -41, -19, -15, -11].map(function (x) { return "M" + x + " " + (y + 5) + "V" + (y + 9); }).join("");
-      return '<rect x="-55" y="' + y + '" width="50" height="13" rx="2" fill="#fff"/><path fill="none" stroke-width="1.6" d="' + slits + '"/>' +
-        '<rect x="-36" y="' + (y + 4.5) + '" width="12" height="5" rx="1" fill="#d9ecf4" stroke="none"/>';
-    }).join("") + "</g>";
-  // コンテナを持つ人（帽子と前かけ）
-  var ARM = "M108 30L114 41H131";
-  var HAND = LINE +
-    "<path " + P + ' d="M101 44H115V66H109.5V51H106.5V66H101Z"/>' + // 足
-    "<path " + F + ' d="M100 46V31Q100 23 108 23Q116 23 116 31V46Z"/>' + // 体
-    '<circle cx="108" cy="14" r="6.5" ' + F + "/><path " + P + ' d="M101.5 12Q102 6 108 6Q114 6 114.5 12H119"/>' + // 頭と帽子
-    "<path " + P + ' stroke="none" d="M107 33H114.9V44.9H107Z"/>' + // 前かけ
-    '<g transform="translate(-4 0)"><path ' + P + ' stroke-width="1.8" d="M127 30V27.5Q127 25 129.5 25H134Q136.5 25 136.5 27.5V30ZM139.5 30V27.5Q139.5 25 142 25H146.5Q149 25 149 27.5V30Z"/>' + // 肉のパック
-    '<rect x="123" y="30" width="30" height="13" rx="2" ' + F + "/><path " + N + ' d="M131 34.5V38.5M134.5 34.5V38.5M138 34.5V38.5M141.5 34.5V38.5M145 34.5V38.5"/></g>' +
-    '<path fill="none" stroke-width="7" d="' + ARM + '"/><path fill="none" stroke="#fff" stroke-width="3" d="' + ARM + '"/></g>';
-  var SCENE_W = 113, OX = 97, OY = 36; // イラスト全体の幅と、矢印の始まり（持っているコンテナ）の位置
   var hero = document.querySelector(".hero");
   var svg = document.querySelector(".hero .rays");
   var go = document.querySelector(".t-hand .go");
@@ -135,16 +115,12 @@ f.addEventListener("submit", function (e) {
     var b = hero.getBoundingClientRect(), t = go.getBoundingClientRect();
     if (!t.width) return; // 「いつもの」デザインのときは描かない
     var W = b.width, H = b.height, M = 12;
-    // イラストの位置：パソコンは文字のすぐ右、スマホは画面の左はし（文字に当たらない大きさにする）
-    var sp = window.matchMedia("(max-width:760px)").matches;
-    var left = sp ? 14 : t.right - b.left + 14;
-    var vs = sp ? Math.min(.9, (t.left - b.left - left - 12) / SCENE_W) : Math.max(.7, Math.min(1.05, W / 1140));
-    var x = left + OX * vs;
+    // 矢印の始まり：「市場から、まっすぐ。」の文字の中心
+    var x = (t.left + t.right) / 2 - b.left;
     var y = (t.top + t.bottom) / 2 - b.top;
     var size = Math.max(.55, Math.min(1, W / 1100));
     var now = anims().reduce(function (m, a) { return Math.max(m, a.currentTime || 0); }, 0); // いちばん進んでいる動きの時刻
     var ng = blocks(b), put = [];
-    ng.push([left - 6, y - 40 * vs, left + SCENE_W * vs + 10, y + 34 * vs]);
 
     // 矢印ごとに、行き先の絵が重ならない場所を探す
     RAYS.forEach(function (r) {
@@ -160,7 +136,7 @@ f.addEventListener("submit", function (e) {
           var d = far * f, px = x + cx * d, py = y + sy * d, box = [px - w / 2, py - h / 2, px + w / 2, py + h / 2];
           // 矢印の先は、絵の手前で止める
           var len = d - Math.min(w / 2 / Math.max(cx, .001), h / 2 / Math.max(Math.abs(sy), .001)) - 7 * size;
-          if (len < 110 * size) return false;
+          if (len < t.width / 2 + 60 * size) return false;
           if (ng.some(function (c) { return hit(box, c); })) return false;
           var pad = [box[0] - 8, box[1] - 8, box[2] + 8, box[3] + 8];
           if (put.some(function (o) { return hit(pad, o.box) || cross(x, y, cx, sy, len, o.box) || cross(x, y, o.cx, o.sy, o.len, box); })) return false;
@@ -179,8 +155,7 @@ f.addEventListener("submit", function (e) {
         '<path class="hd" d="M0 0L' + -hl + " " + -hw + "L" + -hl * .7 + " 0L" + -hl + " " + hw + 'Z"/></g></g>';
       shops += '<g transform="translate(' + o.box[0] + " " + o.box[1] + ") scale(" + o.s + ')"><g class="place" style="--dl:' + r[2] + 's">' + LINE + o.pl[2] + "</g></g></g>";
     });
-    svg.innerHTML = out + shops + '<g transform="translate(' + left + " " + (y - OY * vs) + ") scale(" + vs + ')">' +
-      '<g class="cargo"><g transform="translate(56 0)">' + CARGO + '</g><g transform="translate(-37 0)">' + HAND + "</g></g></g>";
+    svg.innerHTML = out + shops;
     // 画面の大きさが変わって描き直したときは、動きの続きから
     if (now) anims().forEach(function (a) { a.currentTime = now; });
   }

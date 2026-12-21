@@ -42,8 +42,6 @@
 .trend .rays .ray{animation:t-ray .5s ease calc(var(--dl) + 2.2s) both}
 .trend .rays .ln{animation:t-ray-ln 2.6s cubic-bezier(.16,.75,.2,1) calc(var(--dl) + 2.2s) both}
 .trend .rays .hd{animation:t-ray-hd 2.6s cubic-bezier(.16,.75,.2,1) calc(var(--dl) + 2.2s) both}
-/* 矢印の始まりのイラスト：コンテナの山と、コンテナを持つ人（.cargo）が、ふわっと現れる */
-.trend .rays .cargo{animation:t-ray .7s ease 1.3s both}
 /* 矢印の先の店舗・倉庫：矢印が届くころに現れる */
 .trend .rays .place{opacity:.85;animation:t-place .7s cubic-bezier(.2,.8,.3,1) calc(var(--dl) + 3.2s) both}
 @keyframes t-place{from{opacity:0;transform:translateY(8px)}}
@@ -60,7 +58,7 @@
   .trend .hero .in{grid-template-columns:1fr;padding:36px 22px 72px}
   .trend .t-big{font-size:clamp(3.3rem,16vw,6rem)}
   .trend .t-big .l2{padding-left:.6em}
-  .trend .t-hand{grid-column:1;grid-row:3;margin:0 0 0 auto;font-size:1.35rem}
+  .trend .t-hand{grid-column:1;grid-row:3;margin:14px 0 6px;font-size:1.35rem}
   .trend .hero .company{grid-column:1;grid-row:4;max-width:360px}
   .trend .hero .catch{grid-column:1;grid-row:5}
   .trend .hero .in>p:not([class]){grid-column:1;grid-row:6}
