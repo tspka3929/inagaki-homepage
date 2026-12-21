@@ -133,3 +133,9 @@
 /* スマホでは縦に並べ、2つの高さをそろえる */
 .trend .split{grid-auto-rows:1fr}
 @media (max-width:720px){.trend .split{grid-template-columns:1fr}}
+/* 店舗ページの上（店名と写真）：会社のページの店舗カード（今風）と同じ色と形 */
+.trend .shop-head{border-radius:34px 52px 30px 58px/52px 30px 58px 34px;box-shadow:0 22px 40px -24px rgba(0,0,0,.55)}
+.trend .shop.a .shop-head{background:radial-gradient(70% 60% at 85% 10%,#e2705f,transparent 70%),linear-gradient(140deg,#9c2626,#cf5444)}
+.trend .shop.b .shop-head{background:radial-gradient(70% 60% at 85% 10%,#7a4c36,transparent 70%),linear-gradient(140deg,#231c1a,#4d3328)}
+.trend .shop-head .tit-ic{background:rgba(255,255,255,.16)}
+.trend .shop-head .k{color:#fff}

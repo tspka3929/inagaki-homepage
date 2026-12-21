@@ -300,3 +300,17 @@ html:has(.of-dlg[open]){overflow:hidden}
 .pagenav nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;font-size:14px}
 .trend header.pagenav{padding-top:28px;padding-bottom:8px}
 .one .shop{padding-top:36px}
+/* 店舗ページの上（店名と写真）：会社のページの店舗カードと同じ色の背景（../css/company.css の .shop.kimchi / .shop.inab） */
+.shop-head{position:relative;isolation:isolate;overflow:hidden;padding:36px;border-radius:16px;color:#fff}
+.shop.a .shop-head{background:linear-gradient(135deg,#a82b2b,#d65a4a)}
+.shop.b .shop-head{background:linear-gradient(135deg,#2a2220,#5a3a2e)}
+.shop-head .lead{color:rgba(255,255,255,.92)}
+.shop .shop-head .tit-ic{stroke:#fff;border-color:rgba(255,255,255,.55)}
+/* 店名を途中で改行させない（せまいときは「~ &龍 ~」だけを次の行へ） */
+.shop-head-txt{container-type:inline-size}
+.shop-head h2{word-break:keep-all;font-size:min(clamp(26px,4vw,34px),calc((100cqi - 66px) / 8.4))}
+.shop-head .nm-sub{white-space:nowrap}
+.shop-head-bg{position:absolute;left:24%;top:-12%;height:124%;aspect-ratio:1;z-index:-1;opacity:.14;fill:none;stroke:#fff;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.shop-head .shop-head-img{border-color:rgba(255,255,255,.3)}
+.shop-head .maru>*{box-shadow:0 0 0 3px #fff}
+@media (max-width:720px){.shop-head{padding:26px 20px 24px}.shop-head-bg{left:auto;right:-12%;top:-4%;height:auto;width:62%}}
