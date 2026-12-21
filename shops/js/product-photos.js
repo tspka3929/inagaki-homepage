@@ -16,7 +16,7 @@ const PRODUCT_PHOTOS = {
  "ほたて貝ひもキムチ": "images/inagaki-shoten/ほたて貝ひも.jpg?v=baa9cf2a",
  "もずくキムチ": "images/inagaki-shoten/もずく.jpg?v=bc85dac7",
  "ハマジャーキー": "images/inagaki-shoten/ハマジャーキー.jpg?v=f4cc01c8",
- "国産牛 上小肉": "images/inagaki-shoten/上小肉.jpg?v=d3dbe073",
+ "国産牛 上小肉": "images/inagaki-shoten/上小肉.jpg?v=ba1ac58d",
  "国産牛 オトシ": "images/inagaki-shoten/オトシ.jpg?v=3c522323",
  "国産牛 ホホ": "images/inagaki-shoten/ホホ.jpg?v=7d17fa43"
 };
