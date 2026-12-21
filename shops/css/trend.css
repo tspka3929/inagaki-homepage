@@ -32,7 +32,7 @@
 .trend .intro{font-weight:500;font-size:clamp(1.1rem,2.2vw,1.3rem);line-height:2.1}
 
 /* ---------- 各店舗 ---------- */
-/* 見出しは極太ゴシック、本文・タブは本文の文字にそろえる（手書き風は「または」「こちらが確実」の飾りだけ） */
+/* 見出しは極太ゴシック、本文・タブは本文の文字にそろえる */
 .trend h3{font-family:var(--dela);font-weight:400;letter-spacing:.04em}
 .trend .tab{font-family:inherit;font-weight:500}
 .trend .shop h2{font-family:var(--dela);font-weight:400;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.2}
@@ -78,7 +78,6 @@
 .trend .way:hover{transform:translateY(-4px);box-shadow:0 16px 28px -18px rgba(0,0,0,.45)}
 .trend .way .big{font-family:var(--dela);font-weight:400;font-size:clamp(1.5rem,3.4vw,1.9rem)}
 .trend .badge{font-family:var(--hand);font-weight:600;border-radius:4px;transform:rotate(-4deg);display:inline-block}
-.trend .or{font-family:var(--hand);font-weight:600}
 .trend .oform-open{border-radius:999px;font-weight:500}
 @media (min-width:641px){.trend .of-dlg{border-radius:20px}}
 .trend .of-btns button,.trend .of-wait-close,.trend .of-wait-cancel{border-radius:999px}
