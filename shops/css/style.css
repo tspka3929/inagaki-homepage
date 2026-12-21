@@ -274,3 +274,29 @@ html:has(.of-dlg[open]){overflow:hidden}
 .maru>:nth-child(6){left:67.65%;bottom:0}
 @media (max-width:720px){.maru{width:100%;max-width:560px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.maru img{transition:none}}
+/* 焼肉 アンドリュウのご予約 */
+.rv-lead{margin:0 0 14px}
+.way .rv-open{margin-top:12px}
+.rv-notes{margin:16px 0 0;padding-left:1.3em;font-size:14px;line-height:1.8}
+.rv-hint{margin:0;font-size:13px;line-height:1.8;color:var(--mute)}
+.rv-hint b{color:var(--fg)}
+.rv-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+.rv-month table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;background:var(--bg)}
+.rv-month caption{padding:4px;font-size:15px;font-weight:700}
+.rv-month th,.rv-month td{padding:2px;border:1px solid var(--line);text-align:center;font-size:14px;white-space:normal}
+.rv-month th{font-size:12px;color:var(--mute)}
+.rv-month button,.rv-month td span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0;font:inherit;line-height:1.25;border:0;border-radius:4px}
+.rv-month small{font-size:12px}
+.rv-month button{cursor:pointer;font-weight:700;color:var(--fg);background:color-mix(in srgb,var(--brass) 18%,transparent)}
+.rv-month button:hover{background:color-mix(in srgb,var(--brass) 38%,transparent)}
+.rv-month button[aria-pressed=true]{background:var(--red);color:#fff}
+.rv-month .is-off,.rv-month .is-out{color:var(--mute)}
+.rv-month .is-out{opacity:.55}
+.rv-mnote{margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--mute)}
+.rv-picked{margin:0;font-weight:700}
+.rv-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rv-two select{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+/* 店舗ごとのページの上の移動リンク */
+.pagenav nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;font-size:14px}
+.trend header.pagenav{padding-top:28px;padding-bottom:8px}
+.one .shop{padding-top:36px}

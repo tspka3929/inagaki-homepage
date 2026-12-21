@@ -16,7 +16,7 @@
 
 商品一覧の上に並べる写真:
     名前が「upper_」で始まる写真（例: upper_白菜.jpg）を、商品一覧の上に並べます。
-    ../index.html の <!-- upper-photos:start --> 〜 <!-- upper-photos:end --> の間を書き換えます。
+    ../inagaki-shoten.html の <!-- upper-photos:start --> 〜 <!-- upper-photos:end --> の間を書き換えます。
     並びは商品一覧の順、写真の下の名前は商品名から付けます（例: upper_白菜.jpg → 白菜キムチ）。
     upper_ の写真は、商品一覧の中のサムネイルには使いません。
 """
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PHOTO_DIR = os.path.join(HERE, "..", "images", "inagaki-shoten")
 PHOTO_URL = "images/inagaki-shoten/"
 PRODUCTS_JS = os.path.join(HERE, "..", "js", "products.js")
-INDEX_HTML = os.path.join(HERE, "..", "index.html")
+INDEX_HTML = os.path.join(HERE, "..", "inagaki-shoten.html")
 UPPER = "upper_"
 OUT = os.path.join(HERE, "..", "js", "product-photos.js")
 
@@ -114,7 +114,7 @@ def image_size(path):
 
 
 def build_upper():
-    """upper_*.jpg を商品一覧の上の写真の列として index.html に書き込む"""
+    """upper_*.jpg を商品一覧の上の写真の列として inagaki-shoten.html に書き込む"""
     files = [f for f in os.listdir(PHOTO_DIR) if f.lower().startswith(UPPER) and f.lower().endswith(EXTS)]
     products = load_products()
     rows = []
@@ -142,7 +142,7 @@ def build_upper():
         s = fh.read()
     m = re.search(r"(<!-- upper-photos:start -->\n).*?(\n?<!-- upper-photos:end -->)", s, re.S)
     if not m:
-        print("index.html に upper-photos の目印がないため、商品一覧の上の写真は書き換えませんでした")
+        print("inagaki-shoten.html に upper-photos の目印がないため、商品一覧の上の写真は書き換えませんでした")
         return
     s = s[:m.start()] + m.group(1) + block + "\n<!-- upper-photos:end -->" + s[m.end():]
     with open(INDEX_HTML, "w", encoding="utf-8", newline="") as fh:

@@ -199,9 +199,9 @@ let openVideo = null;
   if (!SD || !boxes.length || !window.fetch) return;
   async function show(box) {
     const shop = box.dataset.today;
-    const cfg = SD.SHOPS[shop];
-    if (!cfg) return;
+    if (!SD.SHOPS[shop]) return;
     const t = SD.now();
+    const cfg = SD.hours(shop, t);   // 曜日ごとの営業時間
     const open = SD.toMin(cfg.open), close = SD.toMin(cfg.close);
     let cls, text, sub = '';
     if (await SD.isClosed(shop, t)) {

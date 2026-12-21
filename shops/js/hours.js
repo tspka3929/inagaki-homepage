@@ -3,18 +3,22 @@
 // その月の json がなければ、SHOPS の weekly（毎週の定休曜日）で判断する。
 window.ShopDays = (function () {
   const SHOPS = {
+    // byDay: 営業時間がちがう曜日だけ書く（番号は weekly と同じ）
     // weekly: 0=日 1=月 2=火 3=水 4=木 5=金 6=土
-    'inagaki-shoten': { open: '07:00', close: '17:00', weekly: [3] }
+    'inagaki-shoten': { open: '09:00', close: '16:00', weekly: [3], byDay: { 6: { open: '08:00', close: '17:00' } } },
+    'and-ryu': { open: '17:00', close: '23:00', weekly: [1, 2] }
   };
   const WD = ['日', '月', '火', '水', '木', '金', '土'];
   const pad = (n) => String(n).padStart(2, '0');
-  const cache = {};
+  let cache = {};
+  const reload = () => { cache = {}; };   // 次に使うとき、カレンダーを読み込み直す
 
+  // その月の内容。まだ作られていない月は null、読み込めなかったときは undefined
   function load(shop, y, m) {
     const key = shop + y + '-' + m;
     if (!cache[key]) {
       cache[key] = fetch('teikyubi/' + shop + '/' + y + '-' + pad(m) + '.json', { cache: 'no-cache' })
-        .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        .then((r) => (r.ok ? r.json() : r.status === 404 ? null : undefined)).catch(() => undefined);
     }
     return cache[key];
   }
@@ -40,6 +44,12 @@ window.ShopDays = (function () {
   const parse = (s) => { const a = String(s).split('-').map(Number); return { y: a[0], m: a[1], d: a[2] }; };
   const toMin = (hhmm) => { const a = hhmm.split(':').map(Number); return a[0] * 60 + a[1]; };
 
+  // その日の営業時間 { open, close }
+  function hours(shop, day) {
+    const s = SHOPS[shop];
+    return (s.byDay && s.byDay[weekday(day)]) || { open: s.open, close: s.close };
+  }
+
   async function isClosed(shop, day) {
     const j = await load(shop, day.y, day.m);
     if (j && Array.isArray(j.days)) return j.days.includes(day.d);
@@ -55,5 +65,5 @@ window.ShopDays = (function () {
     return null;
   }
 
-  return { SHOPS, now, add, label, iso, parse, toMin, isClosed, nextOpen };
+  return { SHOPS, load, reload, now, add, label, iso, parse, toMin, hours, isClosed, nextOpen };
 })();
