@@ -28,7 +28,28 @@
 @keyframes t-rise{from{opacity:0;transform:translateY(.45em) rotate(8deg);filter:blur(8px)}}
 /* 手書きのひとこと */
 .trend .t-hand{display:block;grid-column:1;grid-row:3/span 4;align-self:start;position:relative;width:max-content;max-width:none;margin:30px 0 0 .3em;font-family:var(--hand);font-weight:600;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.5;color:var(--sky);transform:rotate(-5deg)}
-.trend .t-hand .arrow{position:absolute;left:100%;top:26%;width:120px;height:70px;margin-left:12px;fill:none;stroke:var(--sky);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 文字を押すと、矢印がもう一度伸びる（動きは js/company.js） */
+.trend .t-hand .go{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.trend .t-hand .go:focus-visible{outline:3px solid var(--sky);outline-offset:6px;border-radius:6px}
+/* 背景いっぱいに、1点から右へ伸びる淡い矢印（いちばん奥の層）。濃さは js/company.js の RAYS、色は下の --ray */
+.rays{display:none}
+.trend .hero{isolation:isolate;--ray:#2f8fb8}
+.trend .rays{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.trend .rays stop{stop-color:var(--ray)}
+.trend .rays .hd{fill:var(--ray)}
+.trend .rays .hd{transform:translateX(var(--len))}
+/* 2.2s = 「ちがう。」の赤い丸を書き終わるまでの待ち時間（js/company.js の WAIT と同じ値に） */
+.trend .rays .ray{animation:t-ray .5s ease calc(var(--dl) + 2.2s) both}
+.trend .rays .ln{animation:t-ray-ln 2.6s cubic-bezier(.16,.75,.2,1) calc(var(--dl) + 2.2s) both}
+.trend .rays .hd{animation:t-ray-hd 2.6s cubic-bezier(.16,.75,.2,1) calc(var(--dl) + 2.2s) both}
+/* 矢印の始まりのイラスト：コンテナの山と、コンテナを持つ人（.cargo）が、ふわっと現れる */
+.trend .rays .cargo{animation:t-ray .7s ease 1.3s both}
+/* 矢印の先の店舗・倉庫：矢印が届くころに現れる */
+.trend .rays .place{opacity:.85;animation:t-place .7s cubic-bezier(.2,.8,.3,1) calc(var(--dl) + 3.2s) both}
+@keyframes t-place{from{opacity:0;transform:translateY(8px)}}
+@keyframes t-ray{from{opacity:0}}
+@keyframes t-ray-ln{from{transform:scaleX(0)}}
+@keyframes t-ray-hd{from{transform:translateX(0)}}
 /* 右側：社名ロゴと説明 */
 .trend .hero .company{grid-column:2;grid-row:3;margin:22px 0 12px}
 .trend .hero .company svg{width:100%}
@@ -40,7 +61,6 @@
   .trend .t-big{font-size:clamp(3.3rem,16vw,6rem)}
   .trend .t-big .l2{padding-left:.6em}
   .trend .t-hand{grid-column:1;grid-row:3;margin:0 0 0 auto;font-size:1.35rem}
-  .trend .t-hand .arrow{display:none}
   .trend .hero .company{grid-column:1;grid-row:4;max-width:360px}
   .trend .hero .catch{grid-column:1;grid-row:5}
   .trend .hero .in>p:not([class]){grid-column:1;grid-row:6}
