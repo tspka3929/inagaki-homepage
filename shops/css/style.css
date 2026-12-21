@@ -51,6 +51,7 @@ header.top h1{font-size:22px;margin-top:4px}
 .ways{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:14px}
 .way{border:1px solid var(--line);background:var(--panel);padding:20px}
 .way.sure{border-color:var(--red)}
+.way.oform{border:3px solid var(--red);padding:18px 16px}   /* 入力フォーム：ショートメールより強めの枠 */
 .way h4{margin:0 0 6px;font-size:16px}
 .way .big{display:block;font-family:"Shippori Mincho",serif;font-size:22px;font-weight:700;letter-spacing:.04em;text-decoration:none}
 .way p{margin:6px 0 0;color:var(--mute);font-size:14px;line-height:1.7}
