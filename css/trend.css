@@ -2,7 +2,7 @@
    今風デザイン（試作）… html に class="trend" が付いたときだけ効きます
    ① 大きくて主張する文字　② 人の手の温かみ　③ 控えめな動き
    ========================================================= */
-.trend{--dela:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;--hand:"Klee One","Hiragino Maru Gothic ProN",cursive}
+.trend{--dela:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif}
 
 /* ---------- トップ画面：特大の見出しと、非対称の配置 ---------- */
 .trend .hero{position:relative;overflow:hidden;border-bottom:0;
@@ -26,8 +26,8 @@
 /* 1文字ずつ現れる */
 .trend [data-split].play .ch{display:inline-block;animation:t-rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n) * 70ms + 80ms)}
 @keyframes t-rise{from{opacity:0;transform:translateY(.45em) rotate(8deg);filter:blur(8px)}}
-/* 手書きのひとこと */
-.trend .t-hand{display:block;grid-column:1;grid-row:3/span 4;align-self:start;position:relative;width:max-content;max-width:none;margin:30px 0 0 .3em;font-family:var(--hand);font-weight:600;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.5;color:var(--sky);transform:rotate(-5deg)}
+/* 「市場から、まっすぐ。」のひとこと（書体は右の説明文と同じ） */
+.trend .t-hand{display:block;grid-column:1;grid-row:3/span 4;align-self:start;position:relative;width:max-content;max-width:none;margin:30px 0 0 .3em;font-weight:700;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.5;color:var(--sky);transform:rotate(-5deg)}
 /* 文字を押すと、矢印がもう一度伸びる（動きは js/company.js） */
 .trend .t-hand .go{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
 .trend .t-hand .go:focus-visible{outline:3px solid var(--sky);outline-offset:6px;border-radius:6px}
