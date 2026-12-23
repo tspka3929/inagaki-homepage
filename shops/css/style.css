@@ -171,6 +171,13 @@ html:has(.of-dlg[open]){overflow:hidden}
 .of-dlg-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
 .of-dlg-head h4{margin:0;font-size:16px}
 @media (max-width:640px){.of-dlg-head .of-sub{display:none}}
+/* スマホ：商品の一覧が長いので、「選択中の商品」へ移動するボタンを上に固定する（PCは一覧の枠が短いので出さない） */
+.of-jump{display:none}
+@media (max-width:640px){
+.of-dlg-head{flex-wrap:wrap;gap:8px 12px}
+.of-jump{display:block;flex:1 0 100%;min-height:44px;padding:8px 12px;font:inherit;font-size:15px;font-weight:700;line-height:1.4;color:#fff;background:var(--red);border:1px solid var(--red);border-radius:6px;cursor:pointer}
+.of-jump:disabled{color:var(--mute);background:transparent;border-color:var(--line);font-weight:400;cursor:default}
+}
 .of-x{white-space:nowrap;flex-shrink:0;font:inherit;font-size:20px;line-height:1;cursor:pointer;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;display:flex;align-items:center;gap:4px}
 .of-x span{font-size:13px;font-weight:700}
 .of-dlg form{padding:16px 20px 24px}

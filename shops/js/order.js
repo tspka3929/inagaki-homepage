@@ -18,6 +18,15 @@
   document.getElementById('of-open').addEventListener('click', () => { win.showModal(); win.scrollTop = 0; });
   win.querySelector('.of-x').addEventListener('click', () => win.close());
 
+  // スマホ：上に固定したボタンで「選択中の商品」まで移動する
+  const jump = document.getElementById('of-jump');
+  jump.addEventListener('click', () => {
+    if (document.activeElement) document.activeElement.blur();   // 数字のキーボードを閉じる
+    const head = win.querySelector('.of-dlg-head').offsetHeight;
+    const top = win.scrollTop + sum.getBoundingClientRect().top - win.getBoundingClientRect().top - head - 10;
+    win.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  });
+
   const yen = (n) => n.toLocaleString('ja-JP') + '円';
   const isKg = (p) => typeof p.price === 'string' && /\/\s*kg/i.test(p.price);
   const priceText = (p) => {
@@ -50,14 +59,20 @@
       qty.setAttribute('aria-label', p.name + 'の数量' + (kg ? '（0か1）' : ''));
       qc.appendChild(qty);
       const nc = tr.insertCell(); nc.className = 'of-memo';
-      const memo = document.createElement('input');
-      memo.type = 'text'; memo.maxLength = 100;
-      memo.placeholder = kg ? '約○kg（必須）' : '備考';
-      memo.setAttribute('aria-label', p.name + 'の備考' + (kg ? '（おおよその重さ）' : ''));
-      nc.appendChild(memo);
+      // 1個あたりの金額が決まっている商品には、備考欄を付けない
+      let memo = null;
+      if (typeof p.price !== 'number') {
+        memo = document.createElement('input');
+        memo.type = 'text'; memo.maxLength = 100;
+        memo.placeholder = kg ? '約○kg（必須）' : '備考';
+        memo.setAttribute('aria-label', p.name + 'の備考' + (kg ? '（おおよその重さ）' : ''));
+        nc.appendChild(memo);
+      }
       rows.push({ p, kg, tr, qty, memo });
     });
   });
+
+  const memoText = (r) => (r.memo ? r.memo.value.trim() : '');
 
   const count = (r) => {
     const n = Math.floor(Number(r.qty.value));
@@ -69,11 +84,14 @@
     rows.forEach((r) => {
       const on = count(r) > 0;
       r.tr.classList.toggle('on', on);
+      if (!r.memo) return;
       // 重さで金額が決まる商品は、備考におおよその重さ（数字）が必須
       const need = r.kg && on;
       r.memo.required = need;
       r.memo.setCustomValidity(need && !/[0-9０-９]/.test(r.memo.value) ? 'おおよその重さを入力してください（例：約1.5kg）' : '');
     });
+    jump.disabled = !picked.length;
+    jump.textContent = picked.length ? '選択中の商品を見る（' + picked.length + '点）↓' : '選択中の商品はまだありません';
     sum.textContent = '';
     if (!picked.length) {
       const p = document.createElement('p'); p.className = 'of-empty';
@@ -94,7 +112,7 @@
       if (typeof r.p.price === 'number') { total += r.p.price * n; b.textContent = yen(r.p.price * n); }
       else { b.textContent = r.kg ? '重さにより決定' : 'お問い合わせ'; }
       li.append(a, b);
-      if (r.memo.value.trim()) { const m = document.createElement('small'); m.textContent = '備考：' + r.memo.value.trim(); li.appendChild(m); }
+      if (memoText(r)) { const m = document.createElement('small'); m.textContent = '備考：' + memoText(r); li.appendChild(m); }
       ul.appendChild(li);
     });
     sum.appendChild(ul);
@@ -226,7 +244,7 @@
       if (r.kg) s += ' 希望';
       else s += ' × ' + n;
       if (typeof r.p.price === 'number') { total += r.p.price * n; s += ' ＝ ' + yen(r.p.price * n); }
-      if (r.memo.value.trim()) s += ' ／ 備考：' + r.memo.value.trim();
+      if (memoText(r)) s += ' ／ 備考：' + memoText(r);
       return s;
     });
     const data = {
