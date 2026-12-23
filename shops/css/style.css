@@ -167,7 +167,7 @@ a.thumb:hover img{opacity:.85}
 /* 入力フォームの画面：パソコンは中央の窓、スマホは全画面 */
 .of-dlg{width:min(860px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--line);background:var(--panel);color:var(--fg);overflow:auto;overscroll-behavior:contain}
 .of-dlg::backdrop{background:rgba(0,0,0,.65)}
-html:has(.of-dlg[open]){overflow:hidden}
+html:has(.of-dlg[open]){overflow:hidden;overscroll-behavior-x:none} /* 横フリックで前の画面に戻らないように */
 .of-dlg-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
 .of-dlg-head h4{margin:0;font-size:16px}
 @media (max-width:640px){.of-dlg-head .of-sub{display:none}}
@@ -178,8 +178,13 @@ html:has(.of-dlg[open]){overflow:hidden}
 .of-jump{display:block;flex:1 0 100%;min-height:44px;padding:8px 12px;font:inherit;font-size:15px;font-weight:700;line-height:1.4;color:#fff;background:var(--red);border:1px solid var(--red);border-radius:6px;cursor:pointer}
 .of-jump:disabled{color:var(--mute);background:transparent;border-color:var(--line);font-weight:400;cursor:default}
 }
-.of-x{white-space:nowrap;flex-shrink:0;font:inherit;font-size:20px;line-height:1;cursor:pointer;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;display:flex;align-items:center;gap:4px}
-.of-x span{font-size:13px;font-weight:700}
+/* 閉じるボタン：明るい地に、赤い丸の「×」 */
+.of-x{white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 8px;font:inherit;line-height:1;cursor:pointer;color:#1b1b1b;background:#fff;border:0;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.of-x i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c8322d;color:#fff}
+.of-x svg{width:16px;height:16px;display:block}
+.of-x span{font-size:15px;font-weight:700}
+.of-x:hover{background:#f1e9e4}
+.of-x:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .of-dlg form{padding:16px 20px 24px}
 .oform-lead{margin:0 0 12px;font-size:14px;line-height:1.7;color:var(--mute)}
 .of-table{max-height:300px;overflow:auto;border:1px solid var(--line);background:var(--bg);-webkit-overflow-scrolling:touch}
@@ -329,3 +334,5 @@ html:has(.of-dlg[open]){overflow:hidden}
 .shop-head .shop-head-img{border-color:rgba(255,255,255,.3)}
 .shop-head .maru>*{box-shadow:0 0 0 3px #fff}
 @media (max-width:720px){.shop-head{padding:26px 20px 24px}.shop-head-bg{left:auto;right:-12%;top:-4%;height:auto;width:62%}}
+/* スマホ：入力欄の文字が16pxより小さいと、iPhoneが入力時に画面を拡大して戻らなくなるので、16pxにする */
+@media (max-width:640px),(pointer:coarse){.of-dlg input,.of-dlg select,.of-dlg textarea{font-size:16px!important}}

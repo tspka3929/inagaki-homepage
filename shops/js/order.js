@@ -15,8 +15,26 @@
 
   // 入力フォームの画面を開く・閉じる（閉じても入力内容は残る）
   const win = document.getElementById('of-dlg');
-  document.getElementById('of-open').addEventListener('click', () => { win.showModal(); win.scrollTop = 0; });
-  win.querySelector('.of-x').addEventListener('click', () => win.close());
+  document.getElementById('of-open').addEventListener('click', () => { win.showModal(); win.scrollTop = 0; guard(); });
+  win.querySelector('.of-x').addEventListener('click', () => { byX = true; win.close(); });
+
+  // 右フリックやスマホの「戻る」で、フォームから前の画面に戻らないようにする（閉じるのは「閉じる」ボタンだけ）
+  // ・iPhoneなど：開くときに履歴を1つ足しておき、戻されたらすぐに進めて、フォームに留まる
+  // ・Android：「戻る」が画面を閉じる操作になるので、閉じさせない（閉じられたら同じ位置で開き直す）
+  const touch = matchMedia('(pointer:coarse)');
+  let byX = false;      // 「閉じる」ボタンで閉じたとき
+  let winTop = 0;       // 開き直すときのために、見ていた位置を覚えておく
+  const guarded = () => !!(history.state && history.state.ofGuard);
+  function guard() { if (!guarded()) history.pushState({ ofGuard: true }, ''); }
+  window.addEventListener('popstate', () => { if (win.open && !guarded()) history.forward(); });
+  win.addEventListener('scroll', () => { if (win.open) winTop = win.scrollTop; }, { passive: true });
+  win.addEventListener('cancel', (e) => { if (e.target === win && touch.matches) e.preventDefault(); });
+  win.addEventListener('close', (e) => {
+    if (e.target !== win) return;
+    if (!byX && touch.matches) { const top = winTop; win.showModal(); win.scrollTop = top; return; }
+    byX = false;
+    if (guarded()) history.back();   // 足しておいた履歴を片付ける
+  });
 
   // スマホ：上に固定したボタンで「選択中の商品」まで移動する
   const jump = document.getElementById('of-jump');
